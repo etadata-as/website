@@ -125,7 +125,8 @@
     build();
     if (still || !("IntersectionObserver" in window)) { tidy = aim = 0; draw(9e5); addEventListener("resize", () => { build(); draw(9e5); }); }
     else {
-      chat.classList.add("run"); addEventListener("resize", build);
+      chat.classList.add("run", "start"); chat.offsetWidth; chat.classList.remove("start");   // start empty, without fading out first
+      addEventListener("resize", build);
       new IntersectionObserver(([e]) => { run++; if (e.isIntersecting) { paint(run); play(run); } }, { threshold: .3 }).observe(chat);
     }
   }
