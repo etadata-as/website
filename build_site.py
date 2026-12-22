@@ -1,7 +1,10 @@
 """Build the Etadata website in Norwegian (root) and English (en/) from one template.
 Usage: python build_site.py .   (run in this folder; edit page texts here, styles in site.css)
 Norwegian is the default language: etadata.no opens in Norwegian, etadata.no/en/ in English.
-Rule: few words. Contact details live only in the panel and on the contact page."""
+Rule: few words. Contact details live in the panel (computer), in the footer (tablet) and on the contact page (all).
+One set of pages, three layouts, chosen by the browser from the screen width (see site.css):
+phone under 700 px, tablet 700-1023 px, computer from 1024 px.
+wide("...") marks words that a phone leaves out."""
 import sys, pathlib
 
 OUT = pathlib.Path(sys.argv[1])
@@ -9,6 +12,15 @@ OUT = pathlib.Path(sys.argv[1])
 MARK = ('<svg viewBox="16 -6 186 168" aria-hidden="true"><path d="M28 40 V120 M28 72 C28 52 42 40 60 40 C78 40 92 52 92 72 V156" '
         'fill="none" stroke-width="18" stroke-linejoin="round"/><ellipse cx="156" cy="80" rx="32" ry="31" fill="none" stroke-width="18"/>'
         '<path d="M188 4 V120" fill="none" stroke-width="18"/></svg>')
+
+ICONS = {  # shown in the phone menu only
+    "home": '<path d="M4 11.2 12 4.500l8 6.700V19a1 1 0 0 1-1 1h-4.600v-5.400H9.600V20H5a1 1 0 0 1-1-1z"/>',
+    "services": '<path d="M6 6l6 6M6 18l6-6h6"/><circle cx="5" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19.500" cy="12" r="2"/>',
+    "about": '<circle cx="12" cy="8.200" r="3.700"/><path d="M4.500 20c.7-4 3.700-6 7.500-6s6.800 2 7.500 6"/>',
+    "contact": '<rect x="3.500" y="5.500" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
+}
+
+wide = lambda text: f'<span class="wide">{text}</span>'
 
 FILES = {
     "no": {"home": "index.html", "services": "tjenester.html", "about": "om-oss.html", "contact": "kontakt.html"},
@@ -24,7 +36,7 @@ T = {
         one_liner="Etadata gjør rådata om til klare beslutninger.",
         mission="Vi viser bedrifter hva egne data forteller, og hvordan de kan bruke det til å jobbe smartere.",
         vision="Innen 2032 å være et av Norges ledende uavhengige konsulentselskaper innen data.",
-        promise="Ingen datadump. Bare klare svar, underbygget av solid analyse.",
+        promise="Ingen datadump. <br>Bare klare svar" + wide(", underbygget av solid analyse") + ".",
         raw="Rådata", answer="Klart svar",
         diagram_alt="Mange spredte datapunkter som samles til ett klart svar",
         pillars=[("Innsikt", "Hva dataene sier."), ("Effektivitet", "Hvor du kan spare."),
@@ -36,7 +48,7 @@ T = {
         a_h1="Om oss",
         mission_label="Misjon", vision_label="Visjon", values_label="Verdier",
         role="Daglig leder og grunnlegger",
-        bio="Energiekspert med lang erfaring fra markeder og dataanalyse. Engasjert i energi, miljø, effektivitet, gjenbruk og optimalisering.",
+        bio="Energiekspert med lang erfaring fra markeder og dataanalyse." + wide(" Engasjert i energi, miljø, effektivitet, gjenbruk og optimalisering."),
         steps=["Vi samler dataene.", "Vi finner mønstrene.", "Vi finner besparelser.", "Alt på én side.",
                "Vi viser muligheter.", "Du bestemmer, med fakta."],
         how_label="Slik jobber vi",
@@ -45,16 +57,15 @@ T = {
                    ["Hvilke oppdrag som tjener penger, og hvilke som taper.", "Færre tomme kilometer og mindre overtid.",
                     "Én dashbordside, lest hver mandag.", "Hvilke tjenester som bør vokse."]),
                   ("Eksempel · offentlig sektor", "Kommune og klima", "Data: energiattester, bygningsregister, forbruk, grunnvannsbrønner.",
-                   ["Hvilke bygg som bruker mest energi per m², og hvorfor.", "Byggene rangert etter CO₂-kutt per krone.",
+                   ["Hvilke bygg som bruker mest energi per m², og hvorfor.", "Byggene rangert etter CO<sub>2</sub>-kutt per krone.",
                     "Ett kart og én side til det politiske møtet.", "Årlig oppfølging: virker tiltakene?"])],
         a_lead="Ingeniørpresisjon. Enkle svar.",
         skills_label="Kompetanse",
         skills=["Petroleumsteknologi", "Geologiske data og reservoardata", "Usikkerhet og Monte Carlo",
                 "Energidata", "Python og AI-agenter", "Dashbord og visualisering"],
-        principles=["Ingen oppdiktede tall. Hvert tall har en kilde.", "Usikkerhet vises som et spenn, ikke ett tall.",
+        principles=[wide("Ingen oppdiktede tall. ") + "Hvert tall har en kilde.", "Usikkerhet vises som et spenn, ikke ett tall.",
                     "Metoden kan forklares steg for steg."], more_services="Se tjenestene", more_about="Mer om oss",
         who_line="For små og mellomstore bedrifter, og for energi, miljø og sirkulærøkonomi.",
-        process_alt="Animasjon: rådata går node for node gjennom innsikt, effektivitet, klarhet og vekst til en beslutning",
         c_h1="Kontakt", c_lead="Fortell oss hva du vil bestemme.",
         tab={"services": "Tjenester", "about": "Om oss", "contact": "Kontakt"},
         desc={"home": "Etadata gjør rådata om til klare beslutninger.",
@@ -68,7 +79,7 @@ T = {
         one_liner="Etadata turns raw data into clear decisions.",
         mission="We help companies see what their data is telling them and use it to work smarter.",
         vision="By 2032, to be one of Norway's leading independent data consultancies.",
-        promise="No data dumps. Just clear answers, backed by robust analysis.",
+        promise="No data dumps. <br>Just clear answers" + wide(", backed by robust analysis") + ".",
         raw="Raw data", answer="Clear answer",
         diagram_alt="Many scattered data points converging into one clear answer",
         pillars=[("Insight", "What your data says."), ("Efficiency", "Where you can save."),
@@ -80,7 +91,7 @@ T = {
         a_h1="About",
         mission_label="Mission", vision_label="Vision", values_label="Values",
         role="CEO and Founder",
-        bio="Energy expert with extensive experience in markets and data analysis. Engaged in energy, environment, efficiency, reuse and optimisation.",
+        bio="Energy expert with extensive experience in markets and data analysis." + wide(" Engaged in energy, environment, efficiency, reuse and optimisation."),
         steps=["We gather your data.", "We find the patterns.", "We find the savings.", "All on one page.",
                "We show where to grow.", "You decide, on facts."],
         how_label="How we work",
@@ -89,16 +100,15 @@ T = {
                    ["Which jobs make money, and which lose it.", "Fewer empty kilometres and less overtime.",
                     "One dashboard page, read every Monday.", "Which services should grow."]),
                   ("Example · public sector", "Municipality and climate", "Data: energy certificates, building register, consumption, groundwater wells.",
-                   ["Which buildings use the most energy per m², and why.", "Buildings ranked by CO₂ cut per krone.",
+                   ["Which buildings use the most energy per m², and why.", "Buildings ranked by CO<sub>2</sub> cut per krone.",
                     "One map and one page for the political meeting.", "Yearly follow-up: are the measures working?"])],
         a_lead="Engineering precision. Simple answers.",
         skills_label="Expertise",
         skills=["Petroleum engineering", "Geological and reservoir data", "Uncertainty and Monte Carlo",
                 "Energy data", "Python and AI agents", "Dashboards and visualisation"],
-        principles=["No invented numbers. Every number has a source.", "Uncertainty is shown as a range, not a single number.",
+        principles=[wide("No invented numbers. ") + "Every number has a source.", "Uncertainty is shown as a range, not a single number.",
                     "The method can be explained step by step."], more_services="See our services", more_about="More about us",
         who_line="For small and medium-sized businesses, and for energy, environment and circular economy.",
-        process_alt="Animation: raw data moves node by node through insight, efficiency, clarity and growth to a decision",
         c_h1="Contact", c_lead="Tell us what you want to decide.",
         tab={"services": "Services", "about": "About", "contact": "Contact"},
         desc={"home": "Etadata turns raw data into clear decisions.",
@@ -108,92 +118,44 @@ T = {
     ),
 }
 
-LEGAL = {"no": "Etadata AS (tidligere The Nordic AI Agency AS) · Org.nr. 838 168 272 · Fredensborgveien 22G, 0177 Oslo",
-         "en": "Etadata AS (formerly The Nordic AI Agency AS) · Org. no. 838 168 272 · Fredensborgveien 22G, 0177 Oslo, Norway"}
+LEGAL = {"no": "Etadata AS (tidligere The Nordic AI Agency AS) · Org.nr.&nbsp;838&nbsp;168&nbsp;272 · Fredensborgveien&nbsp;22G, 0177&nbsp;Oslo",
+         "en": "Etadata AS (formerly The Nordic AI Agency AS) · Org.&nbsp;no.&nbsp;838&nbsp;168&nbsp;272 · Fredensborgveien&nbsp;22G, 0177&nbsp;Oslo, Norway"}
 PHONE = '<a href="tel:+4796875193">+47 968 75 193</a>'
 EMAIL = '<a href="mailto:info@etadata.no">info@etadata.no</a>'
 
 
 def diagram(t):
-    """Hero illustration, not data: chaotic raw data drifts into the ηd node (us); an orderly stream leaves it
-    for the clear answer (Ember, labelled). Particles move with SMIL animateMotion; hidden for reduced motion."""
-    C, R = (380, 160), 46                                    # our node
-    pts = [(30, 40, 5), (70, 95, 4), (24, 150, 6), (88, 200, 4), (40, 250, 5), (120, 60, 4), (136, 140, 5),
-           (110, 230, 4), (170, 30, 4), (190, 110, 4), (178, 186, 5), (60, 280, 4), (150, 270, 3.5), (210, 250, 4),
-           (96, 20, 3), (226, 70, 3.5), (20, 210, 3.5)]
-    starts = [(30, 40), (24, 150), (40, 250), (136, 140), (170, 30), (178, 186), (210, 250), (120, 60), (88, 200), (60, 280)]
-    ins = [f"M{x} {y} C{x + 170} {y} {C[0] - 110} {C[1]} {C[0] - R} {C[1]}" for x, y in starts]
-    out = f"M{C[0] + R} {C[1]} H596"
+    """Hero illustration, not data: scattered raw data runs along straight lines into the ηd node (us); an orderly
+    stream leaves it for the clear answer. The intro animation lands on #node, so keep that id."""
+    X, Y, R, END = 292, 112, 42, 452
+    pts = [(14, 34, 5), (66, 12, 3.5), (128, 26, 4.5), (190, 14, 3), (36, 72, 3.5), (100, 62, 5), (164, 58, 3.5),
+           (8, 112, 4), (74, 106, 3.5), (142, 98, 4.5), (40, 146, 5), (112, 142, 3.5), (172, 150, 4), (14, 188, 3.5),
+           (78, 184, 5), (140, 190, 4), (200, 196, 3)]
+    lines = "".join(f'<path d="M{x} {y}L{X} {Y}"/>' for x, y, _ in pts)
     dots = "".join(f'<circle cx="{x}" cy="{y}" r="{r}"/>' for x, y, r in pts)
-    lines = "".join(f'<path d="{d}"/>' for d in ins)
-    parts = []
-    for i, d in enumerate(ins):                              # irregular: different speeds, sizes, offsets
-        for k in range(2):
-            dur = 2.6 + (i * 7 % 5) * 0.45 + k * 0.6
-            beg = -((i * 1.37 + k * 1.9) % dur)
-            r = 2.5 + (i + k) % 3
-            parts.append(f'<circle r="{r}" fill="#9DB6E8"><animateMotion dur="{dur:.2f}s" begin="{beg:.2f}s" repeatCount="indefinite" path="{d}"/>'
-                         f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="{dur:.2f}s" begin="{beg:.2f}s" repeatCount="indefinite"/></circle>')
-    for k in range(4):                                       # orderly: same size, same speed, even spacing
-        parts.append(f'<circle r="4.5" fill="#0047CC"><animateMotion dur="1.6s" begin="{-k * 0.4:.1f}s" repeatCount="indefinite" path="{out}"/>'
-                     f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.6s" begin="{-k * 0.4:.1f}s" repeatCount="indefinite"/></circle>')
+    moving = "".join(f'<circle class="go" style="--x:{X - x}px;--y:{Y - y}px;--d:-{i * .37 % 3.4:.2f}s" cx="{x}" cy="{y}" r="2.8"/>'
+                     for i, (x, y, _) in enumerate(pts))
+    moving += "".join(f'<circle class="go out" style="--x:{END - X}px;--y:0px;--d:-{i * .6:.1f}s" cx="{X}" cy="{Y}" r="3.8"/>' for i in range(4))
     mark = MARK.replace('<svg viewBox="16 -6 186 168" aria-hidden="true">',
-                        f'<svg x="{C[0] - 25}" y="{C[1] - 23}" width="50" height="46" viewBox="16 -6 186 168">').replace("<path", '<path stroke="#FFFFFF"').replace("<ellipse", '<ellipse stroke="#FFFFFF"')
-    return f'''      <svg class="diagram" viewBox="0 0 680 320" role="img" aria-label="{t["diagram_alt"]}">
-        <g fill="none" stroke="#E1E9F8" stroke-width="1.5">{lines}</g>
-        <g fill="#C9D8F5">{dots}</g>
-        <path d="{out}" stroke="#C9D8F5" stroke-width="2"/>
-        <g class="particles">{"".join(parts)}</g>
-        <circle class="ring" cx="{C[0]}" cy="{C[1]}" r="{R}" fill="none" stroke="#0047CC" stroke-width="2"/>
-        <circle class="ring late" cx="{C[0]}" cy="{C[1]}" r="{R}" fill="none" stroke="#0047CC" stroke-width="2"/>
-        <circle cx="{C[0]}" cy="{C[1]}" r="{R}" fill="#0047CC"/>
-        {mark}
-        <circle class="ring ember" cx="616" cy="160" r="22" fill="none" stroke="#F28A1E" stroke-width="2"/>
-        <circle cx="616" cy="160" r="22" fill="#F28A1E"/>
-        <text x="20" y="314" class="dlabel">{t["raw"]}</text>
-        <text x="616" y="214" text-anchor="middle" class="dlabel strong">{t["answer"]}</text>
-      </svg>'''
+                        f'<svg x="{X - 24}" y="{Y - 20.5}" width="48" height="41" viewBox="19 4 178 152" stroke="#fff">')
+    return f"""      <figure class="hero-diagram">
+        <svg viewBox="0 0 480 224" role="img" aria-label="{t["diagram_alt"]}">
+          <g stroke="#C9D9F6" stroke-width="1.4">{lines}</g>
+          <path d="M{X} {Y}H{END}" stroke="#8FB0EA" stroke-width="2"/>
+          <g fill="#A9C2F0">{dots}</g>
+          <g fill="#0047CC">{moving}</g>
+          <circle cx="{X}" cy="{Y}" r="{R + 9}" fill="#fff" stroke="#D6E2F8" stroke-width="2.5"/>
+          <circle id="node" cx="{X}" cy="{Y}" r="{R}" fill="#0047CC"/>
+          {mark}
+          <circle cx="{END}" cy="{Y}" r="19" fill="#F28A1E"/>
+        </svg>
+        <figcaption><span>{t["raw"]}</span><b>{t["answer"]}</b></figcaption>
+      </figure>"""
 
 
 def process(t):
-    """Animated process: the line moves node by node from raw data to decision, and a popup explains each step.
-    Illustration, not data. Keyframes are generated here so the timing stays in one place."""
-    names, steps, n = t["track"], t["steps"], len(t["track"])
-    P, STEP, MOVE = 12.0, 1.5, 0.4          # loop length, time per step, time the line takes to the next node (s)
-    xs = [50 + i * 116 for i in range(n)]
-    on = [0.3 + i * STEP for i in range(n)]
-    pct = lambda sec: f"{sec / P * 100:.1f}%"
-    css, segs, nodes, pops = [], [], [], []
-    for i in range(n - 1):
-        a, b = on[i + 1] - MOVE, on[i + 1]
-        css.append(f"@keyframes pr-s{i}{{0%,{pct(a)}{{stroke-dashoffset:116}}{pct(b)},90%{{stroke-dashoffset:0}}95%,100%{{stroke-dashoffset:116}}}}")
-        segs.append(f'<path class="pr-seg" style="animation-name:pr-s{i}" d="M{xs[i]} 92 H{xs[i + 1]}"/>')
-    for i, (x, name, msg) in enumerate(zip(xs, names, steps)):
-        last = i == n - 1
-        col = "#F28A1E" if last else "#0047CC"
-        a = pct(on[i] - .1)
-        css.append(f"@keyframes pr-n{i}{{0%,{a}{{fill:#FFFFFF;stroke:#C9D8F5;transform:scale(1)}}"
-                   f"{pct(on[i] + .12)}{{fill:{col};stroke:{col};transform:scale(1.3)}}"
-                   f"{pct(on[i] + .4)},90%{{fill:{col};stroke:{col};transform:scale(1)}}"
-                   f"95%,100%{{fill:#FFFFFF;stroke:#C9D8F5;transform:scale(1)}}}}")
-        css.append(f"@keyframes pr-t{i}{{0%,{a}{{fill:#9DB6E8}}{pct(on[i] + .12)},90%{{fill:#0B1B3F}}95%,100%{{fill:#9DB6E8}}}}")
-        off = "90%" if last else pct(on[i + 1] - MOVE)
-        gone = "95%" if last else pct(on[i + 1] - MOVE + .2)
-        css.append(f"@keyframes pr-p{i}{{0%,{a}{{opacity:0;transform:translateY(6px)}}{pct(on[i] + .2)},{off}{{opacity:1;transform:none}}"
-                   f"{gone},100%{{opacity:0;transform:none}}}}")
-        cx = min(max(x, 120), 560)
-        pops.append(f'<g class="pr-pop{" end" if last else ""}" style="animation-name:pr-p{i}">'
-                    f'<rect x="{cx - 120}" y="4" width="240" height="40" rx="8"/><path d="M{x - 7} 43 L{x} 51 L{x + 7} 43 Z"/>'
-                    f'<text class="pr-num" x="{cx - 106}" y="29">→</text><text class="pr-msg" x="{cx - 78}" y="29">{msg}</text></g>')
-        nodes.append(f'<circle class="pr-node{" end" if last else ""}" style="animation-name:pr-n{i}" cx="{x}" cy="92" r="{16 if last else 11}"/>'
-                     f'<text class="pr-text{" strong" if last else ""}" style="animation-name:pr-t{i}" x="{x}" y="140" text-anchor="middle">{name}</text>')
-    return f'''      <svg class="process" viewBox="0 0 680 150" role="img" aria-label="{t["process_alt"]}">
-        <style>{"".join(css)}</style>
-        <path d="M{xs[0]} 92 H{xs[-1]}" stroke="#E6EEFC" stroke-width="4"/>
-        <g>{"".join(segs)}</g>
-        {"".join(nodes)}
-        {"".join(pops)}
-      </svg>'''
+    """The steps from raw data to decision: down the page on a phone, across on wider screens. site.js fills them in."""
+    return '    <ol class="steps">' + "".join(f"<li><h2>{n}</h2><p>{d}</p></li>" for n, d in zip(t["track"], t["steps"])) + "</ol>"
 
 
 def lang_toggle(lang, key):
@@ -203,15 +165,21 @@ def lang_toggle(lang, key):
             out.append(f'<span aria-current="true">{l.upper()}</span>')
         else:
             out.append(f'<a href="{UP[lang] + DIR[l] + FILES[l][key]}" hreflang="{l}" lang="{l}">{l.upper()}</a>')
-    return '<div class="lang" aria-label="Language">' + '<span class="sep">|</span>'.join(out) + '</div>'
+    return '<div class="lang" role="group" aria-label="Language">' + "".join(out) + '</div>'
 
 
-def page(lang, key, theme, h1, lead, main, kicker=""):
+def page(lang, key, h1, lead, main):
     t, f = T[lang], FILES[lang]
-    nav = "\n".join(f'        <a href="{f[k]}"{" aria-current=\"page\"" if k == key else ""}>{t["nav"][k]}</a>'
+    nav = "\n".join(f'        <a href="{f[k]}"{" aria-current=\"page\"" if k == key else ""}><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg>{t["nav"][k]}</a>'
                     for k in ("home", "services", "about", "contact"))
     tab = "Etadata – Efficient data." if key == "home" else f'{t["tab"][key]} – Etadata'
     alt = "en" if lang == "no" else "no"
+    up = UP[lang]
+    first = f"""
+<script>/* first visit: hide the page until intro.js has drawn its first frame (and never for more than 3 s) */
+(function(d){{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;try{{if(location.hash!=="#intro"&&localStorage.getItem("etadata-intro"))return}}catch(e){{return}}
+d.classList.add("intro");setTimeout(function(){{if(!window.etadataIntro)d.classList.remove("intro")}},3000)}})(document.documentElement)</script>
+<script src="{up}intro.js" defer></script>""" if key == "home" else ""
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -221,9 +189,11 @@ def page(lang, key, theme, h1, lead, main, kicker=""):
 <meta name="description" content="{t["desc"][key]}">
 <link rel="alternate" hreflang="{alt}" href="{UP[lang] + DIR[alt] + FILES[alt][key]}">
 <link rel="icon" href="{UP[lang]}favicon.ico">
-<link rel="stylesheet" href="{UP[lang]}site.css">
+<meta name="theme-color" content="#0A57E6">
+<link rel="stylesheet" href="{up}site.css">
+<script src="{up}site.js" defer></script>{first}
 </head>
-<body class="{theme}">
+<body class="{key}">
 <div class="page">
 
   <aside class="panel">
@@ -233,10 +203,8 @@ def page(lang, key, theme, h1, lead, main, kicker=""):
 {nav}
       </nav>
     </div>
-    <div class="intro">
-      {f'<p class="kicker">{kicker}</p>' if kicker else ""}
+    <div class="intro-text">
       <h1>{h1}</h1>
-      <div class="rule"></div>
       <p class="lead">{lead}</p>
     </div>
     <div class="bottom">
@@ -246,9 +214,15 @@ def page(lang, key, theme, h1, lead, main, kicker=""):
   </aside>
 
   <main class="main">
-    <div class="topbar">{lang_toggle(lang, key)}</div>
 {main}
   </main>
+
+  {lang_toggle(lang, key)}
+
+  <footer class="foot">
+    <p class="reach">{EMAIL} {PHONE}</p>
+    <p class="legal">{LEGAL[lang]}</p>
+  </footer>
 
 </div>
 </body>
@@ -257,92 +231,90 @@ def page(lang, key, theme, h1, lead, main, kicker=""):
 
 
 def home(t, f):
-    pillars = "".join(f'<a href="{f["services"]}"><i>{k:02d}</i><b>{n}</b><span>{d}</span></a>' for k, (n, d) in enumerate(t["pillars"], 1))
-    deliver = "".join(f'<span class="tag">{x}</span>' for x in t["deliver"])
-    vals = "".join(f"<span>{v}</span>" for v in t["values"])
-    return f'''    <div class="first-screen">
-      <section class="hero-diagram">
+    pillars = "".join(f'<a href="{f["services"]}"><h2>{n}</h2><p>{d}</p></a>' for n, d in t["pillars"])
+    deliver = "".join(f"<li>{x}</li>" for x in t["deliver"])
+    vals = "".join(f"<li>{v}</li>" for v in t["values"])
+    return f"""    <div class="first-screen">
 {diagram(t)}
-      </section>
-      <section class="pillars">{pillars}</section>
+      <div class="pillars">{pillars}</div>
       <p class="promise">{t["promise"]}</p>
+      <a class="btn phone-only" href="{f["services"]}">{t["more_services"]} <span aria-hidden="true">→</span></a>
     </div>
-    <section class="teaser">
-      <p class="label">{t["nav"]["services"]}</p>
-      <h2>{t["s_lead"]}</h2>
-      <p>{t["who_line"]}</p>
-      <div class="tags">{deliver}</div>
-      <a class="btn" href="{f["services"]}">{t["more_services"]} <span aria-hidden="true">→</span></a>
-    </section>
-    <section class="teaser">
-      <p class="label">{t["nav"]["about"]}</p>
-      <h2>{t["mission"]}</h2>
-      <p class="values big">{vals}</p>
-      <a class="btn" href="{f["about"]}">{t["more_about"]} <span aria-hidden="true">→</span></a>
-    </section>'''
+    <div class="teasers">
+      <section>
+        <h2>{t["s_lead"]}</h2>
+        <p>{t["who_line"]}</p>
+        <ul class="tags">{deliver}</ul>
+        <a class="btn" href="{f["services"]}">{t["more_services"]} <span aria-hidden="true">→</span></a>
+      </section>
+      <section>
+        <h2>{t["mission"]}</h2>
+        <ul class="values">{vals}</ul>
+        <a class="btn" href="{f["about"]}">{t["more_about"]} <span aria-hidden="true">→</span></a>
+      </section>
+    </div>"""
 
 
 def services(t, f):
-    who = "".join(f'<span class="tag">{x}</span>' for x in t["who"])
-    deliver = "".join(f'<span class="tag">{x}</span>' for x in t["deliver"])
+    who = "".join(f"<li>{x}</li>" for x in t["who"])
+    deliver = "".join(f"<li>{x}</li>" for x in t["deliver"])
     names = [n for n, _ in t["pillars"]]
-    cards = ""
-    for lab, title, data, rows in t["examples"]:
-        lines = "".join(f'<li><i>{k:02d}</i><b>{n}</b><span>{r}</span></li>' for k, (n, r) in enumerate(zip(names, rows), 1))
-        cards += f'''
-      <article class="case"><p class="label">{lab}</p><h3>{title}</h3><p class="data">{data}</p><ul>{lines}</ul></article>'''
-    return f'''    <section class="process-wrap">
-{process(t)}
+    tabs = cards = ""
+    for k, (lab, title, data, rows) in enumerate(t["examples"]):
+        lab, kind = lab.split(" · ")
+        kind = kind.capitalize()
+        lines = "".join(f"<div><dt>{n}</dt><dd>{r}</dd></div>" for n, r in zip(names, rows))
+        tabs += f'<button type="button" aria-pressed="{"false" if k else "true"}" data-show="{k}">{kind}</button>'
+        cards += f"""
+        <article class="case{" off" if k else ""}"><p class="label kind">{kind}</p><h3>{title}</h3><p class="data">{data}</p><dl>{lines}</dl></article>"""
+    return f"""{process(t)}
+    <section>
+      <h2 class="label">{t["ex_label"]}</h2>
+      <div class="switch">{tabs}</div>
+      <div class="cases">{cards}
+      </div>
     </section>
-    <section class="cases">{cards}
-    </section>
-    <section class="pair-line">
-      <div><p class="label">{t["who_label"]}</p><div class="tags">{who}</div></div>
-      <div><p class="label">{t["deliver_label"]}</p><div class="tags">{deliver}</div></div>
-    </section>'''
+    <div class="pair">
+      <section><h2 class="label">{t["who_label"]}</h2><ul class="tags">{who}</ul></section>
+      <section><h2 class="label">{t["deliver_label"]}</h2><ul class="tags">{deliver}</ul></section>
+    </div>"""
 
 
 def about(t, f):
-    vals = "".join(f"<span>{v}</span>" for v in t["values"])
-    skills = "".join(f'<span class="tag">{x}</span>' for x in t["skills"])
-    prin = "".join(f"<li><i>{k:02d}</i>{x}</li>" for k, x in enumerate(t["principles"], 1))
-    return f'''    <section class="founder">
+    vals = "".join(f"<li>{v}</li>" for v in t["values"])
+    skills = "".join(f"<li>{x}</li>" for x in t["skills"])
+    prin = "".join(f"<li>{x}</li>" for x in t["principles"])
+    return f"""    <section class="founder">
       <div class="photo" aria-hidden="true">HN</div>
-      <div>
-        <h2>Hans Navarro</h2>
-        <p class="role">{t["role"]}</p>
-        <p class="tagline">{t["bio"]}</p>
-      </div>
+      <div><h2>Hans Navarro</h2><p class="role">{t["role"]}</p></div>
+      <p class="bio">{t["bio"]}</p>
     </section>
     <section>
-      <p class="label">{t["skills_label"]}</p>
-      <div class="tags">{skills}</div>
+      <h2 class="label">{t["skills_label"]}</h2>
+      <ul class="tags">{skills}</ul>
     </section>
     <section>
-      <p class="label">{t["how_label"]}</p>
+      <h2 class="label">{t["how_label"]}</h2>
       <ol class="principles">{prin}</ol>
     </section>
-    <section class="mv small">
-      <div class="box mission"><p class="label">{t["mission_label"]}</p><p>{t["mission"]}</p></div>
-      <div class="box vision"><p class="label">{t["vision_label"]}</p><p>{t["vision"]}</p></div>
-    </section>
-    <p class="values">{vals}</p>'''
+    <div class="pair mv">
+      <section class="mission"><h2 class="label">{t["mission_label"]}</h2><p>{t["mission"]}</p></section>
+      <section><h2 class="label">{t["vision_label"]}</h2><p>{t["vision"]}</p></section>
+    </div>
+    <ul class="values">{vals}</ul>"""
 
 
 def contact(t, f):
-    return f'''    <section class="contact-big">
-      <a class="mail" href="mailto:info@etadata.no">info@etadata.no</a>
-      <a class="mail phone" href="tel:+4796875193">+47 968 75 193</a>
-    </section>'''
+    return f"""    <div class="big-links">{EMAIL}{PHONE}</div>"""
 
 
 for lang in ("no", "en"):
     t, f = T[lang], FILES[lang]
     pages = {
-        "home": page(lang, "home", "t-royal", "Efficient data.", t["one_liner"], home(t, f)),
-        "services": page(lang, "services", "t-ink", t["s_h1"], t["s_lead"], services(t, f)),
-        "about": page(lang, "about", "t-ice", t["a_h1"], t["a_lead"], about(t, f)),
-        "contact": page(lang, "contact", "t-royal", t["c_h1"], t["c_lead"], contact(t, f)),
+        "home": page(lang, "home", "Efficient data.", t["one_liner"], home(t, f)),
+        "services": page(lang, "services", t["s_h1"], t["s_lead"], services(t, f)),
+        "about": page(lang, "about", t["a_h1"], t["a_lead"], about(t, f)),
+        "contact": page(lang, "contact", t["c_h1"], t["c_lead"], contact(t, f)),
     }
     folder = OUT / DIR[lang]
     folder.mkdir(exist_ok=True)

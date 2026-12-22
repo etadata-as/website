@@ -7,69 +7,77 @@
 <meta name="description" content="Etadata turns raw data into clear decisions.">
 <link rel="alternate" hreflang="no" href="../index.html">
 <link rel="icon" href="../favicon.ico">
+<meta name="theme-color" content="#0A57E6">
 <link rel="stylesheet" href="../site.css">
+<script src="../site.js" defer></script>
+<script>/* first visit: hide the page until intro.js has drawn its first frame (and never for more than 3 s) */
+(function(d){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;try{if(location.hash!=="#intro"&&localStorage.getItem("etadata-intro"))return}catch(e){return}
+d.classList.add("intro");setTimeout(function(){if(!window.etadataIntro)d.classList.remove("intro")},3000)})(document.documentElement)</script>
+<script src="../intro.js" defer></script>
 </head>
-<body class="t-royal">
+<body class="home">
 <div class="page">
 
   <aside class="panel">
     <div class="head">
       <a class="logo" href="index.html" aria-label="etadata."><svg viewBox="16 -6 186 168" aria-hidden="true"><path d="M28 40 V120 M28 72 C28 52 42 40 60 40 C78 40 92 52 92 72 V156" fill="none" stroke-width="18" stroke-linejoin="round"/><ellipse cx="156" cy="80" rx="32" ry="31" fill="none" stroke-width="18"/><path d="M188 4 V120" fill="none" stroke-width="18"/></svg><span class="bar"></span><span class="word">etadata.</span></a>
       <nav aria-label="Main">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="services.html">Services</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
+        <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.500l8 6.700V19a1 1 0 0 1-1 1h-4.600v-5.400H9.600V20H5a1 1 0 0 1-1-1z"/></svg>Home</a>
+        <a href="services.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l6 6M6 18l6-6h6"/><circle cx="5" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19.500" cy="12" r="2"/></svg>Services</a>
+        <a href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.200" r="3.700"/><path d="M4.500 20c.7-4 3.700-6 7.500-6s6.800 2 7.500 6"/></svg>About</a>
+        <a href="contact.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Contact</a>
       </nav>
     </div>
-    <div class="intro">
-      
+    <div class="intro-text">
       <h1>Efficient data.</h1>
-      <div class="rule"></div>
       <p class="lead">Etadata turns raw data into clear decisions.</p>
     </div>
     <div class="bottom">
       <p><a href="mailto:info@etadata.no">info@etadata.no</a><br><a href="tel:+4796875193">+47 968 75 193</a></p>
-      <p class="legal">Etadata AS (formerly The Nordic AI Agency AS) · Org. no. 838 168 272 · Fredensborgveien 22G, 0177 Oslo, Norway</p>
+      <p class="legal">Etadata AS (formerly The Nordic AI Agency AS) · Org.&nbsp;no.&nbsp;838&nbsp;168&nbsp;272 · Fredensborgveien&nbsp;22G, 0177&nbsp;Oslo, Norway</p>
     </div>
   </aside>
 
   <main class="main">
-    <div class="topbar"><div class="lang" aria-label="Language"><a href="../index.html" hreflang="no" lang="no">NO</a><span class="sep">|</span><span aria-current="true">EN</span></div></div>
     <div class="first-screen">
-      <section class="hero-diagram">
-      <svg class="diagram" viewBox="0 0 680 320" role="img" aria-label="Many scattered data points converging into one clear answer">
-        <g fill="none" stroke="#E1E9F8" stroke-width="1.5"><path d="M30 40 C200 40 270 160 334 160"/><path d="M24 150 C194 150 270 160 334 160"/><path d="M40 250 C210 250 270 160 334 160"/><path d="M136 140 C306 140 270 160 334 160"/><path d="M170 30 C340 30 270 160 334 160"/><path d="M178 186 C348 186 270 160 334 160"/><path d="M210 250 C380 250 270 160 334 160"/><path d="M120 60 C290 60 270 160 334 160"/><path d="M88 200 C258 200 270 160 334 160"/><path d="M60 280 C230 280 270 160 334 160"/></g>
-        <g fill="#C9D8F5"><circle cx="30" cy="40" r="5"/><circle cx="70" cy="95" r="4"/><circle cx="24" cy="150" r="6"/><circle cx="88" cy="200" r="4"/><circle cx="40" cy="250" r="5"/><circle cx="120" cy="60" r="4"/><circle cx="136" cy="140" r="5"/><circle cx="110" cy="230" r="4"/><circle cx="170" cy="30" r="4"/><circle cx="190" cy="110" r="4"/><circle cx="178" cy="186" r="5"/><circle cx="60" cy="280" r="4"/><circle cx="150" cy="270" r="3.5"/><circle cx="210" cy="250" r="4"/><circle cx="96" cy="20" r="3"/><circle cx="226" cy="70" r="3.5"/><circle cx="20" cy="210" r="3.5"/></g>
-        <path d="M426 160 H596" stroke="#C9D8F5" stroke-width="2"/>
-        <g class="particles"><circle r="2.5" fill="#9DB6E8"><animateMotion dur="2.60s" begin="-0.00s" repeatCount="indefinite" path="M30 40 C200 40 270 160 334 160"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="2.60s" begin="-0.00s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#9DB6E8"><animateMotion dur="3.20s" begin="-1.90s" repeatCount="indefinite" path="M30 40 C200 40 270 160 334 160"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="3.20s" begin="-1.90s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#9DB6E8"><animateMotion dur="3.50s" begin="-1.37s" repeatCount="indefinite" path="M24 150 C194 150 270 160 334 160"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="3.50s" begin="-1.37s" repeatCount="indefinite"/></circle><circle r="4.5" fill="#9DB6E8"><animateMotion dur="4.10s" begin="-3.27s" repeatCount="indefinite" path="M24 150 C194 150 270 160 334 160"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="4.10s" begin="-3.27s" repeatCount="indefinite"/></circle><circle r="4.5" fill="#9DB6E8"><animateMotion dur="4.40s" begin="-2.74s" repeatCount="indefinite" path="M40 250 C210 250 270 160 334 160"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="4.40s" begin="-2.74s" repeatCount="indefinite"/></circle><circle r="2.5" fill="#9DB6E8"><animateMotion dur="5.00s" begin="-4.64s" repeatCount="indefinite" path="M40 250 C210 250 270 160 334 160"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="5.00s" begin="-4.64s" repeatCount="indefinite"/></circle><circle r="2.5" fill="#9DB6E8"><animateMotion dur="3.05s" begin="-1.06s" repeatCount="indefinite" path="M136 140 C306 140 270 160 334 160"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="3.05s" begin="-1.06s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#9DB6E8"><animateMotion dur="3.65s" begin="-2.36s" repeatCount="indefinite" path="M136 140 C306 140 270 160 334 160"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="3.65s" begin="-2.36s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#9DB6E8"><animateMotion dur="3.95s" begin="-1.53s" repeatCount="indefinite" path="M170 30 C340 30 270 160 334 160"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="3.95s" begin="-1.53s" repeatCount="indefinite"/></circle><circle r="4.5" fill="#9DB6E8"><animateMotion dur="4.55s" begin="-2.83s" repeatCount="indefinite" path="M170 30 C340 30 270 160 334 160"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="4.55s" begin="-2.83s" repeatCount="indefinite"/></circle><circle r="4.5" fill="#9DB6E8"><animateMotion dur="2.60s" begin="-1.65s" repeatCount="indefinite" path="M178 186 C348 186 270 160 334 160"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="2.60s" begin="-1.65s" repeatCount="indefinite"/></circle><circle r="2.5" fill="#9DB6E8"><animateMotion dur="3.20s" begin="-2.35s" repeatCount="indefinite" path="M178 186 C348 186 270 160 334 160"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="3.20s" begin="-2.35s" repeatCount="indefinite"/></circle><circle r="2.5" fill="#9DB6E8"><animateMotion dur="3.50s" begin="-1.22s" repeatCount="indefinite" path="M210 250 C380 250 270 160 334 160"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="3.50s" begin="-1.22s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#9DB6E8"><animateMotion dur="4.10s" begin="-1.92s" repeatCount="indefinite" path="M210 250 C380 250 270 160 334 160"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="4.10s" begin="-1.92s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#9DB6E8"><animateMotion dur="4.40s" begin="-0.79s" repeatCount="indefinite" path="M120 60 C290 60 270 160 334 160"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="4.40s" begin="-0.79s" repeatCount="indefinite"/></circle><circle r="4.5" fill="#9DB6E8"><animateMotion dur="5.00s" begin="-1.49s" repeatCount="indefinite" path="M120 60 C290 60 270 160 334 160"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="5.00s" begin="-1.49s" repeatCount="indefinite"/></circle><circle r="4.5" fill="#9DB6E8"><animateMotion dur="3.05s" begin="-1.81s" repeatCount="indefinite" path="M88 200 C258 200 270 160 334 160"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="3.05s" begin="-1.81s" repeatCount="indefinite"/></circle><circle r="2.5" fill="#9DB6E8"><animateMotion dur="3.65s" begin="-1.91s" repeatCount="indefinite" path="M88 200 C258 200 270 160 334 160"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="3.65s" begin="-1.91s" repeatCount="indefinite"/></circle><circle r="2.5" fill="#9DB6E8"><animateMotion dur="3.95s" begin="-0.48s" repeatCount="indefinite" path="M60 280 C230 280 270 160 334 160"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="3.95s" begin="-0.48s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#9DB6E8"><animateMotion dur="4.55s" begin="-0.58s" repeatCount="indefinite" path="M60 280 C230 280 270 160 334 160"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="4.55s" begin="-0.58s" repeatCount="indefinite"/></circle><circle r="4.5" fill="#0047CC"><animateMotion dur="1.6s" begin="0.0s" repeatCount="indefinite" path="M426 160 H596"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.6s" begin="0.0s" repeatCount="indefinite"/></circle><circle r="4.5" fill="#0047CC"><animateMotion dur="1.6s" begin="-0.4s" repeatCount="indefinite" path="M426 160 H596"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.6s" begin="-0.4s" repeatCount="indefinite"/></circle><circle r="4.5" fill="#0047CC"><animateMotion dur="1.6s" begin="-0.8s" repeatCount="indefinite" path="M426 160 H596"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.6s" begin="-0.8s" repeatCount="indefinite"/></circle><circle r="4.5" fill="#0047CC"><animateMotion dur="1.6s" begin="-1.2s" repeatCount="indefinite" path="M426 160 H596"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.6s" begin="-1.2s" repeatCount="indefinite"/></circle></g>
-        <circle class="ring" cx="380" cy="160" r="46" fill="none" stroke="#0047CC" stroke-width="2"/>
-        <circle class="ring late" cx="380" cy="160" r="46" fill="none" stroke="#0047CC" stroke-width="2"/>
-        <circle cx="380" cy="160" r="46" fill="#0047CC"/>
-        <svg x="355" y="137" width="50" height="46" viewBox="16 -6 186 168"><path stroke="#FFFFFF" d="M28 40 V120 M28 72 C28 52 42 40 60 40 C78 40 92 52 92 72 V156" fill="none" stroke-width="18" stroke-linejoin="round"/><ellipse stroke="#FFFFFF" cx="156" cy="80" rx="32" ry="31" fill="none" stroke-width="18"/><path stroke="#FFFFFF" d="M188 4 V120" fill="none" stroke-width="18"/></svg>
-        <circle class="ring ember" cx="616" cy="160" r="22" fill="none" stroke="#F28A1E" stroke-width="2"/>
-        <circle cx="616" cy="160" r="22" fill="#F28A1E"/>
-        <text x="20" y="314" class="dlabel">Raw data</text>
-        <text x="616" y="214" text-anchor="middle" class="dlabel strong">Clear answer</text>
-      </svg>
-      </section>
-      <section class="pillars"><a href="services.html"><i>01</i><b>Insight</b><span>What your data says.</span></a><a href="services.html"><i>02</i><b>Efficiency</b><span>Where you can save.</span></a><a href="services.html"><i>03</i><b>Clarity</b><span>Your numbers on one page.</span></a><a href="services.html"><i>04</i><b>Growth</b><span>Where you can grow.</span></a></section>
-      <p class="promise">No data dumps. Just clear answers, backed by robust analysis.</p>
+      <figure class="hero-diagram">
+        <svg viewBox="0 0 480 224" role="img" aria-label="Many scattered data points converging into one clear answer">
+          <g stroke="#C9D9F6" stroke-width="1.4"><path d="M14 34L292 112"/><path d="M66 12L292 112"/><path d="M128 26L292 112"/><path d="M190 14L292 112"/><path d="M36 72L292 112"/><path d="M100 62L292 112"/><path d="M164 58L292 112"/><path d="M8 112L292 112"/><path d="M74 106L292 112"/><path d="M142 98L292 112"/><path d="M40 146L292 112"/><path d="M112 142L292 112"/><path d="M172 150L292 112"/><path d="M14 188L292 112"/><path d="M78 184L292 112"/><path d="M140 190L292 112"/><path d="M200 196L292 112"/></g>
+          <path d="M292 112H452" stroke="#8FB0EA" stroke-width="2"/>
+          <g fill="#A9C2F0"><circle cx="14" cy="34" r="5"/><circle cx="66" cy="12" r="3.5"/><circle cx="128" cy="26" r="4.5"/><circle cx="190" cy="14" r="3"/><circle cx="36" cy="72" r="3.5"/><circle cx="100" cy="62" r="5"/><circle cx="164" cy="58" r="3.5"/><circle cx="8" cy="112" r="4"/><circle cx="74" cy="106" r="3.5"/><circle cx="142" cy="98" r="4.5"/><circle cx="40" cy="146" r="5"/><circle cx="112" cy="142" r="3.5"/><circle cx="172" cy="150" r="4"/><circle cx="14" cy="188" r="3.5"/><circle cx="78" cy="184" r="5"/><circle cx="140" cy="190" r="4"/><circle cx="200" cy="196" r="3"/></g>
+          <g fill="#0047CC"><circle class="go" style="--x:278px;--y:78px;--d:-0.00s" cx="14" cy="34" r="2.8"/><circle class="go" style="--x:226px;--y:100px;--d:-0.37s" cx="66" cy="12" r="2.8"/><circle class="go" style="--x:164px;--y:86px;--d:-0.74s" cx="128" cy="26" r="2.8"/><circle class="go" style="--x:102px;--y:98px;--d:-1.11s" cx="190" cy="14" r="2.8"/><circle class="go" style="--x:256px;--y:40px;--d:-1.48s" cx="36" cy="72" r="2.8"/><circle class="go" style="--x:192px;--y:50px;--d:-1.85s" cx="100" cy="62" r="2.8"/><circle class="go" style="--x:128px;--y:54px;--d:-2.22s" cx="164" cy="58" r="2.8"/><circle class="go" style="--x:284px;--y:0px;--d:-2.59s" cx="8" cy="112" r="2.8"/><circle class="go" style="--x:218px;--y:6px;--d:-2.96s" cx="74" cy="106" r="2.8"/><circle class="go" style="--x:150px;--y:14px;--d:-3.33s" cx="142" cy="98" r="2.8"/><circle class="go" style="--x:252px;--y:-34px;--d:-0.30s" cx="40" cy="146" r="2.8"/><circle class="go" style="--x:180px;--y:-30px;--d:-0.67s" cx="112" cy="142" r="2.8"/><circle class="go" style="--x:120px;--y:-38px;--d:-1.04s" cx="172" cy="150" r="2.8"/><circle class="go" style="--x:278px;--y:-76px;--d:-1.41s" cx="14" cy="188" r="2.8"/><circle class="go" style="--x:214px;--y:-72px;--d:-1.78s" cx="78" cy="184" r="2.8"/><circle class="go" style="--x:152px;--y:-78px;--d:-2.15s" cx="140" cy="190" r="2.8"/><circle class="go" style="--x:92px;--y:-84px;--d:-2.52s" cx="200" cy="196" r="2.8"/><circle class="go out" style="--x:160px;--y:0px;--d:-0.0s" cx="292" cy="112" r="3.8"/><circle class="go out" style="--x:160px;--y:0px;--d:-0.6s" cx="292" cy="112" r="3.8"/><circle class="go out" style="--x:160px;--y:0px;--d:-1.2s" cx="292" cy="112" r="3.8"/><circle class="go out" style="--x:160px;--y:0px;--d:-1.8s" cx="292" cy="112" r="3.8"/></g>
+          <circle cx="292" cy="112" r="51" fill="#fff" stroke="#D6E2F8" stroke-width="2.5"/>
+          <circle id="node" cx="292" cy="112" r="42" fill="#0047CC"/>
+          <svg x="268" y="91.5" width="48" height="41" viewBox="19 4 178 152" stroke="#fff"><path d="M28 40 V120 M28 72 C28 52 42 40 60 40 C78 40 92 52 92 72 V156" fill="none" stroke-width="18" stroke-linejoin="round"/><ellipse cx="156" cy="80" rx="32" ry="31" fill="none" stroke-width="18"/><path d="M188 4 V120" fill="none" stroke-width="18"/></svg>
+          <circle cx="452" cy="112" r="19" fill="#F28A1E"/>
+        </svg>
+        <figcaption><span>Raw data</span><b>Clear answer</b></figcaption>
+      </figure>
+      <div class="pillars"><a href="services.html"><h2>Insight</h2><p>What your data says.</p></a><a href="services.html"><h2>Efficiency</h2><p>Where you can save.</p></a><a href="services.html"><h2>Clarity</h2><p>Your numbers on one page.</p></a><a href="services.html"><h2>Growth</h2><p>Where you can grow.</p></a></div>
+      <p class="promise">No data dumps. <br>Just clear answers<span class="wide">, backed by robust analysis</span>.</p>
+      <a class="btn phone-only" href="services.html">See our services <span aria-hidden="true">→</span></a>
     </div>
-    <section class="teaser">
-      <p class="label">Services</p>
-      <h2>Four steps from raw data to a clear decision.</h2>
-      <p>For small and medium-sized businesses, and for energy, environment and circular economy.</p>
-      <div class="tags"><span class="tag">Reports</span><span class="tag">Dashboards</span><span class="tag">Insight sessions</span></div>
-      <a class="btn" href="services.html">See our services <span aria-hidden="true">→</span></a>
-    </section>
-    <section class="teaser">
-      <p class="label">About</p>
-      <h2>We help companies see what their data is telling them and use it to work smarter.</h2>
-      <p class="values big"><span>Open</span><span>Sincere</span><span>Robust</span><span>Simple</span><span>Efficient</span></p>
-      <a class="btn" href="about.html">More about us <span aria-hidden="true">→</span></a>
-    </section>
+    <div class="teasers">
+      <section>
+        <h2>Four steps from raw data to a clear decision.</h2>
+        <p>For small and medium-sized businesses, and for energy, environment and circular economy.</p>
+        <ul class="tags"><li>Reports</li><li>Dashboards</li><li>Insight sessions</li></ul>
+        <a class="btn" href="services.html">See our services <span aria-hidden="true">→</span></a>
+      </section>
+      <section>
+        <h2>We help companies see what their data is telling them and use it to work smarter.</h2>
+        <ul class="values"><li>Open</li><li>Sincere</li><li>Robust</li><li>Simple</li><li>Efficient</li></ul>
+        <a class="btn" href="about.html">More about us <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
   </main>
+
+  <div class="lang" role="group" aria-label="Language"><a href="../index.html" hreflang="no" lang="no">NO</a><span aria-current="true">EN</span></div>
+
+  <footer class="foot">
+    <p class="reach"><a href="mailto:info@etadata.no">info@etadata.no</a> <a href="tel:+4796875193">+47 968 75 193</a></p>
+    <p class="legal">Etadata AS (formerly The Nordic AI Agency AS) · Org.&nbsp;no.&nbsp;838&nbsp;168&nbsp;272 · Fredensborgveien&nbsp;22G, 0177&nbsp;Oslo, Norway</p>
+  </footer>
 
 </div>
 </body>
