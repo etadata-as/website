@@ -282,3 +282,6 @@ nav a[aria-current]::before { content: ""; position: absolute; left: -16px; top:
   .case li { grid-template-columns: 26px 1fr; }
   .case li span { grid-column: 2; }
 }
+
+/* Legal line (ehandelsloven § 8), small */
+.panel .bottom .legal { font-size: 11.5px; line-height: 1.45; opacity: .75; margin-top: 14px; max-width: 360px; }

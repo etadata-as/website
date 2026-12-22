@@ -36,7 +36,7 @@ T = {
         a_h1="Om oss",
         mission_label="Misjon", vision_label="Visjon", values_label="Verdier",
         role="Daglig leder og grunnlegger",
-        bio="[Kort bio, 2–3 setninger: skrives av Hans.]",
+        bio="Energiekspert med lang erfaring fra markeder og dataanalyse. Engasjert i energi, miljø, effektivitet, gjenbruk og optimalisering.",
         steps=["Vi samler dataene.", "Vi finner mønstrene.", "Vi finner besparelser.", "Alt på én side.",
                "Vi viser muligheter.", "Du bestemmer, med fakta."],
         how_label="Slik jobber vi",
@@ -48,7 +48,6 @@ T = {
                    ["Hvilke bygg som bruker mest energi per m², og hvorfor.", "Byggene rangert etter CO₂-kutt per krone.",
                     "Ett kart og én side til det politiske møtet.", "Årlig oppfølging: virker tiltakene?"])],
         a_lead="Ingeniørpresisjon. Enkle svar.",
-        tagline="Petroleumsingeniør. Har jobbet med data der usikkerheten er stor og beslutningene dyre.",
         skills_label="Kompetanse",
         skills=["Petroleumsteknologi", "Geologiske data og reservoardata", "Usikkerhet og Monte Carlo",
                 "Energidata", "Python og AI-agenter", "Dashbord og visualisering"],
@@ -81,7 +80,7 @@ T = {
         a_h1="About",
         mission_label="Mission", vision_label="Vision", values_label="Values",
         role="CEO and Founder",
-        bio="[Short bio, 2–3 sentences: Hans to write.]",
+        bio="Energy expert with extensive experience in markets and data analysis. Engaged in energy, environment, efficiency, reuse and optimisation.",
         steps=["We gather your data.", "We find the patterns.", "We find the savings.", "All on one page.",
                "We show where to grow.", "You decide, on facts."],
         how_label="How we work",
@@ -93,7 +92,6 @@ T = {
                    ["Which buildings use the most energy per m², and why.", "Buildings ranked by CO₂ cut per krone.",
                     "One map and one page for the political meeting.", "Yearly follow-up: are the measures working?"])],
         a_lead="Engineering precision. Simple answers.",
-        tagline="Petroleum engineer. Has worked with data where uncertainty is high and decisions are expensive.",
         skills_label="Expertise",
         skills=["Petroleum engineering", "Geological and reservoir data", "Uncertainty and Monte Carlo",
                 "Energy data", "Python and AI agents", "Dashboards and visualisation"],
@@ -110,6 +108,8 @@ T = {
     ),
 }
 
+LEGAL = {"no": "Etadata AS (tidligere The Nordic AI Agency AS) · Org.nr. 838 168 272 · Fredensborgveien 22G, 0177 Oslo",
+         "en": "Etadata AS (formerly The Nordic AI Agency AS) · Org. no. 838 168 272 · Fredensborgveien 22G, 0177 Oslo, Norway"}
 PHONE = '<a href="tel:+4796875193">+47 968 75 193</a>'
 EMAIL = '<a href="mailto:info@etadata.no">info@etadata.no</a>'
 
@@ -239,7 +239,10 @@ def page(lang, key, theme, h1, lead, main, kicker=""):
       <div class="rule"></div>
       <p class="lead">{lead}</p>
     </div>
-    <p class="bottom">{EMAIL}<br>{PHONE}</p>
+    <div class="bottom">
+      <p>{EMAIL}<br>{PHONE}</p>
+      <p class="legal">{LEGAL[lang]}</p>
+    </div>
   </aside>
 
   <main class="main">
@@ -308,8 +311,7 @@ def about(t, f):
       <div>
         <h2>Hans Navarro</h2>
         <p class="role">{t["role"]}</p>
-        <p class="tagline">{t["tagline"]}</p>
-        <div class="placeholder">{t["bio"]}</div>
+        <p class="tagline">{t["bio"]}</p>
       </div>
     </section>
     <section>
