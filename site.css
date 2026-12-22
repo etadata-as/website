@@ -80,17 +80,46 @@ nav a[aria-current] { color: var(--royal); font-weight: 800; background: var(--i
 .promise { margin-top: 14px; font-size: clamp(28px, 8.4vw, 36px); line-height: 1.14; letter-spacing: -.03em; font-weight: 700; color: var(--royal); text-wrap: balance; }
 .teasers { display: none; }
 
-/* Services: site.js adds .on step by step */
-.steps li { position: relative; padding: 0 0 26px 46px; }
-.steps li::before { content: ""; position: absolute; z-index: 1; left: 4px; top: 3px; width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 3px solid #A9C2F0; background: var(--white); transition: background .4s, border-color .4s; }
-.steps li::after { content: ""; position: absolute; left: 14.5px; top: 24px; bottom: -6px; width: 3px; background: linear-gradient(var(--royal) 0 0) 0 0 / 100% 0 no-repeat var(--line); transition: background-size .5s; }
-.steps li:last-child { padding-bottom: 0; }
-.steps li:last-child::after { display: none; }
-.steps .on::before { background: var(--royal); border-color: var(--royal); }
-.steps .on::after { background-size: 100% 100%; }
-.steps .on:last-child::before { background: var(--ember); border-color: var(--ember); }
+/* Services: the four steps. site.js moves .now from one to the next and leaves .on behind it.
+   Waiting: faint, arranged as the step before left them. Now: royal blue tile, the dots move. Done: calm tile. */
+.steps { position: relative; display: grid; gap: 9px; }
+.steps canvas { position: absolute; z-index: 2; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.steps li { display: grid; grid-template-columns: 84px 1fr; gap: 18px; align-items: center; }
 .steps h2 { font-size: 20px; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; }
+.steps b { color: var(--royal); font-weight: 800; margin-right: 4px; }
 .steps p { color: var(--grey); }
+.steps svg { display: block; width: 100%; height: auto; }
+.steps .square { display: none; }
+.steps .pic { background: var(--ice); border-radius: 18px; overflow: hidden; transition: background .45s, box-shadow .45s; }
+.steps .raw { grid-template-columns: 1fr; gap: 4px; margin-bottom: 6px; }
+.steps .raw .pic { background: none; box-shadow: inset 0 0 0 1.5px #C9D9F6; }
+.steps .raw h2 { color: var(--grey); font-size: 17px; }
+.steps li > div:last-child { transition: opacity .45s; }
+.steps.run li:not(.on) > div:last-child { opacity: .5; }
+
+.drift circle { fill: #A9C2F0; transition: fill .45s, opacity .5s; animation: drift 4s ease-in-out var(--d) infinite alternate; }
+@keyframes drift { to { transform: translate(var(--x), var(--y)); } }
+.steps .raw.now .drift circle { fill: var(--royal); animation-duration: .9s; }
+.steps .raw.now .pic { box-shadow: inset 0 0 0 2.5px var(--royal); }
+.steps .drift circle.away { opacity: 0; transition: none; }
+
+.steps li:not(.raw) circle { fill: #A9C2F0; opacity: .45; transform: translate(var(--x), var(--y)); transition: fill .3s, opacity .3s; }
+.steps li:not(.raw) .was { opacity: .2; }
+.steps.run .raw + li:not(.on) circle { opacity: 0; }
+.steps.run .raw + li.landed:not(.on) circle { opacity: 1; fill: var(--royal); transition: none; }
+.steps li.on:not(.raw) circle { transform: none; opacity: 1; transition: transform .85s cubic-bezier(.5, 0, .15, 1) calc(.25s + var(--w)), fill .4s, opacity .4s; }
+.steps li.on:not(.raw) .hot { fill: var(--royal); }
+.steps li.on:not(.raw) .dim { opacity: .6; }
+.steps li.now:not(.raw) .pic { background: var(--royal); }
+.steps li.now:not(.raw) .hot { fill: var(--white); }
+.steps li.now:not(.raw) .dim { fill: var(--white); opacity: .28; }
+.steps .link { fill: none; stroke: var(--royal); stroke-width: 2.6; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.steps .on .link { stroke-dashoffset: 0; transition: stroke-dashoffset .5s 1.05s, stroke .4s; }
+.steps .now .link { stroke: var(--white); }
+.steps li.end.on .pic { background: #FEF1E2; }
+.steps li.end.on .hot { fill: var(--ember); }
+.steps li.end .big { fill: var(--ember); opacity: 1; transform: scale(0); transform-origin: 44px 44px; transition: none; }
+.steps li.end.on .big { transform: scale(1); fill: var(--ember); transition: transform .5s cubic-bezier(.2, 1.5, .4, 1) .85s; }
 
 .switch { display: grid; grid-template-columns: 1fr 1fr; background: var(--ice); border-radius: 14px; padding: 4px; margin-bottom: 22px; }
 .switch button { min-height: 46px; border-radius: 11px; font-weight: 700; font-size: 15px; color: var(--grey); }
@@ -176,13 +205,14 @@ nav a[aria-current] { color: var(--royal); font-weight: 800; background: var(--i
   .teasers section > :nth-last-child(2) { margin-bottom: 8px; }
   .btn { min-height: 50px; padding: 0 20px; border-radius: 14px; font-size: 16px; }
 
-  /* the steps turn on their side */
-  .steps { display: grid; grid-template-columns: repeat(6, 1fr); }
-  .steps li { padding: 44px 10px 0 0; }
-  .steps li::before { left: 0; top: 0; }
-  .steps li::after { left: 24px; right: 0; bottom: auto; top: 10.5px; width: auto; height: 3px; background-size: 0 100%; }
-  .steps li:last-child { padding-right: 0; }
-  .steps h2 { font-size: 16px; letter-spacing: -.02em; }
+  /* the steps stand side by side */
+  .steps { grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .steps li, .steps .raw { display: block; margin: 0; }
+  .steps .tall { display: none; }
+  .steps .square { display: block; }
+  .steps .pic { margin-bottom: 14px; }
+  .steps h2, .steps .raw h2 { font-size: clamp(15px, 1.25vw, 18px); }
+  .steps b { margin-right: 1px; }
   .steps p { font-size: 15px; line-height: 1.4; margin-top: 3px; text-wrap: balance; }
 
   .switch { display: none; }
@@ -247,7 +277,6 @@ nav a[aria-current] { color: var(--royal); font-weight: 800; background: var(--i
   .hero-diagram { max-width: min(660px, 84vh); }
   .promise { font-size: clamp(26px, 2.3vw, 34px); }
   .promise br { display: none; }
-  .steps h2 { font-size: clamp(15px, 1.25vw, 18px); }
   .big-links { grid-template-columns: 1fr; gap: 20px; }
   .big-links a { min-height: 25vh; justify-content: flex-start; padding: 0 clamp(28px, 4vw, 56px); font-size: clamp(34px, 4.2vw, 60px); letter-spacing: -.035em; border-radius: 28px; background: var(--ice); transition: background .2s, color .2s; }
   .big-links a:first-child { background: var(--blue); color: var(--white); }

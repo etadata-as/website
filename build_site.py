@@ -5,7 +5,7 @@ Rule: few words. Contact details live in the panel (computer), in the footer (ta
 One set of pages, three layouts, chosen by the browser from the screen width (see site.css):
 phone under 700 px, tablet 700-1023 px, computer from 1024 px.
 wide("...") marks words that a phone leaves out."""
-import sys, pathlib
+import random, sys, pathlib
 
 OUT = pathlib.Path(sys.argv[1])
 
@@ -49,7 +49,7 @@ T = {
         mission_label="Misjon", vision_label="Visjon", values_label="Verdier",
         role="Daglig leder og grunnlegger",
         bio="Energiekspert med lang erfaring fra markeder og dataanalyse." + wide(" Engasjert i energi, miljø, effektivitet, gjenbruk og optimalisering."),
-        steps=["Vi samler dataene.", "Vi finner mønstrene.", "Vi finner besparelser.", "Alt på én side.",
+        steps=["Vi finner mønstrene.", "Vi finner besparelser.", "Alt på én side.",
                "Vi viser muligheter.", "Du bestemmer, med fakta."],
         how_label="Slik jobber vi",
         ex_label="Eksempler",
@@ -92,7 +92,7 @@ T = {
         mission_label="Mission", vision_label="Vision", values_label="Values",
         role="CEO and Founder",
         bio="Energy expert with extensive experience in markets and data analysis." + wide(" Engaged in energy, environment, efficiency, reuse and optimisation."),
-        steps=["We gather your data.", "We find the patterns.", "We find the savings.", "All on one page.",
+        steps=["We find the patterns.", "We find the savings.", "All on one page.",
                "We show where to grow.", "You decide, on facts."],
         how_label="How we work",
         ex_label="Examples",
@@ -154,8 +154,45 @@ def diagram(t):
 
 
 def process(t):
-    """The steps from raw data to decision: down the page on a phone, across on wider screens. site.js fills them in."""
-    return '    <ol class="steps">' + "".join(f"<li><h2>{n}</h2><p>{d}</p></li>" for n, d in zip(t["track"], t["steps"])) + "</ol>"
+    """Four steps from raw data to a decision. Only the real steps are numbered: raw data is where it starts and the
+    decision is where it ends. Twelve dots leave the chaos and are put in better order step by step; every picture
+    starts where the one before it ended. site.js plays it, one step at a time."""
+    rnd = random.Random(4)
+
+    def scatter(n, w, h, gap):                     # chaotic, but never on top of each other
+        found = []
+        while len(found) < n:
+            x, y = rnd.uniform(9, w - 9), rnd.uniform(9, h - 9)
+            if all((x - a) ** 2 + (y - b) ** 2 > gap ** 2 for a, b in found):
+                found.append((x, y))
+        return found
+
+    def raw(cls, w, h, n):
+        dots = "".join(f'<circle style="--d:-{i * .6 % 4:.1f}s;--x:{i * 7 % 9 - 4}px;--y:{i * 5 % 9 - 4}px" cx="{x:.0f}" cy="{y:.0f}" r="{[3, 4.6, 3.6, 5.2][i % 4]}"/>'
+                       for i, (x, y) in enumerate(scatter(n, w, h, 16)))
+        return f'<svg class="{cls} drift" viewBox="0 0 {w} {h}" aria-hidden="true">{dots}</svg>'
+
+    chaos = [(24, 30), (66, 60), (20, 56), (44, 70), (12, 14), (54, 14), (74, 30), (80, 58), (34, 78), (58, 80), (38, 44), (72, 76)]
+    pattern = [(16, 68), (34, 52), (50, 58), (70, 24), (20, 20), (42, 24), (58, 38), (74, 50), (30, 74), (62, 74), (14, 42), (78, 72)]
+    grid = [(20 + 16 * c, 28 + 16 * y) for y in range(3) for c in range(4)]
+    bars = [(20 + 16 * c, 68 - 14 * k) for c, n in enumerate((1, 2, 4, 5)) for k in range(n)]
+    states = [[(x, y, True) for x, y in chaos], [(x, y, i < 4) for i, (x, y) in enumerate(pattern)],
+              [(x, y, i % 4 < 2) for i, (x, y) in enumerate(grid)], [(x, y, True) for x, y in grid],
+              [(x, y, True) for x, y in bars], [(44, 44, True)] * 12]
+
+    def picture(k):                                # 1-4 are the steps, 5 is the decision
+        dots = "".join(f'<circle class="{"hot" if on else "dim"}{"" if was else " was"}" style="--x:{a - x}px;--y:{b - y}px;--w:{i * 28}ms" cx="{x}" cy="{y}" r="4.6"/>'
+                       for i, ((a, b, was), (x, y, on)) in enumerate(zip(states[k - 1], states[k])))
+        line = '<path class="link" pathLength="1" d="M16 68L34 52L50 58L70 24"/>' if k == 1 else ""
+        big = '<circle class="big" cx="44" cy="44" r="21"/>' if k == 5 else ""
+        return f'<div class="pic"><svg viewBox="0 0 88 88" aria-hidden="true">{line}{dots}{big}</svg></div>'
+
+    names = t["track"]
+    out = f'<li class="raw"><div class="pic">{raw("tall", 351, 96, 46)}{raw("square", 88, 88, 16)}</div><div><h2>{names[0]}</h2></div></li>'
+    for k, (n, d) in enumerate(zip(names[1:], t["steps"]), 1):
+        last = k == 5
+        out += f'\n      <li{" class=\"end\"" if last else ""}>{picture(k)}<div><h2>{"" if last else f"<b>{k}</b> "}{n}</h2><p>{d}</p></div></li>'
+    return f'    <ol class="steps">{out}\n    </ol>'
 
 
 def lang_toggle(lang, key):
