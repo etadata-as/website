@@ -60,11 +60,10 @@ T = {
                    ["Hvilke bygg som bruker mest energi per m², og hvorfor.", "Byggene rangert etter CO<sub>2</sub>-kutt per krone.",
                     "Ett kart og én side til det politiske møtet.", "Årlig oppfølging: virker tiltakene?"])],
         a_lead="Ingeniørpresisjon. Enkle svar.",
-        skills_label="Kompetanse",
-        skills=["Petroleumsteknologi", "Geologiske data og reservoardata", "Usikkerhet og Monte Carlo",
-                "Energidata", "Python og AI-agenter", "Dashbord og visualisering"],
-        principles=[wide("Ingen oppdiktede tall. ") + "Hvert tall har en kilde.", "Usikkerhet vises som et spenn, ikke ett tall.",
-                    "Metoden kan forklares steg for steg."], more_services="Se tjenestene", more_about="Mer om oss",
+        skills=["Energi", "Dataanalyse", "AI-agenter"],
+        chat=["Vi har masse data, men ingen oversikt.", "Send det du har. Rot er helt greit.", "Hva vil du bestemme?",
+              "Hvor vi kan spare.", "Her. Alt på én side, med kilder."],
+        more_services="Se tjenestene", more_about="Mer om oss",
         who_line="For små og mellomstore bedrifter, og for energi, miljø og sirkulærøkonomi.",
         c_h1="Kontakt", c_lead="Fortell oss hva du vil bestemme.",
         tab={"services": "Tjenester", "about": "Om oss", "contact": "Kontakt"},
@@ -103,11 +102,10 @@ T = {
                    ["Which buildings use the most energy per m², and why.", "Buildings ranked by CO<sub>2</sub> cut per krone.",
                     "One map and one page for the political meeting.", "Yearly follow-up: are the measures working?"])],
         a_lead="Engineering precision. Simple answers.",
-        skills_label="Expertise",
-        skills=["Petroleum engineering", "Geological and reservoir data", "Uncertainty and Monte Carlo",
-                "Energy data", "Python and AI agents", "Dashboards and visualisation"],
-        principles=[wide("No invented numbers. ") + "Every number has a source.", "Uncertainty is shown as a range, not a single number.",
-                    "The method can be explained step by step."], more_services="See our services", more_about="More about us",
+        skills=["Energy", "Data analysis", "AI agents"],
+        chat=["We have lots of data, but no overview.", "Send what you have. Messy is fine.", "What do you want to decide?",
+              "Where we can save.", "Here. All on one page, with sources."],
+        more_services="See our services", more_about="More about us",
         who_line="For small and medium-sized businesses, and for energy, environment and circular economy.",
         c_h1="Contact", c_lead="Tell us what you want to decide.",
         tab={"services": "Services", "about": "About", "contact": "Contact"},
@@ -317,22 +315,37 @@ def services(t, f):
     </div>"""
 
 
+def conversation(t):
+    """How we work, as a short chat. The client sends messy data; it is put in rows, then points to the answer.
+    site.js plays it. Without it, everything is simply shown."""
+    ask, send, decide, save, here = t["chat"]
+    me = f'<i class="me" aria-hidden="true">{MARK}</i>'
+    typing = '<span class="typing" aria-hidden="true"><s></s><s></s><s></s></span>'
+    chart = '<svg viewBox="0 0 200 84" aria-hidden="true">' + "".join(
+        f'<rect{" class=\"hit\"" if i == 4 else ""} style="--i:{i}" x="{6 + i * 28}" y="{78 - h}" width="18" height="{h}" rx="4"/>'
+        for i, h in enumerate((30, 38, 34, 42, 70, 36, 28))) + "</svg>"
+    return f"""<ol class="chat">
+        <li class="client"><p>{ask}</p></li>
+        <li class="us">{me}<div>{typing}<p>{send}</p></div></li>
+        <li class="client data"><canvas aria-hidden="true"></canvas></li>
+        <li class="us">{me}<div>{typing}<p>{decide}</p></div></li>
+        <li class="client"><p>{save}</p></li>
+        <li class="us">{me}<div>{typing}{chart}<p>{here}</p></div></li>
+      </ol>"""
+
+
 def about(t, f):
     vals = "".join(f"<li>{v}</li>" for v in t["values"])
     skills = "".join(f"<li>{x}</li>" for x in t["skills"])
-    prin = "".join(f"<li>{x}</li>" for x in t["principles"])
-    return f"""    <section class="founder">
+    return f"""    <section>
+      <h2 class="label">{t["how_label"]}</h2>
+      {conversation(t)}
+    </section>
+    <section class="founder">
       <div class="photo" aria-hidden="true">HN</div>
       <div><h2>Hans Navarro</h2><p class="role">{t["role"]}</p></div>
       <p class="bio">{t["bio"]}</p>
-    </section>
-    <section>
-      <h2 class="label">{t["skills_label"]}</h2>
       <ul class="tags">{skills}</ul>
-    </section>
-    <section>
-      <h2 class="label">{t["how_label"]}</h2>
-      <ol class="principles">{prin}</ol>
     </section>
     <div class="pair mv">
       <section class="mission"><h2 class="label">{t["mission_label"]}</h2><p>{t["mission"]}</p></section>
