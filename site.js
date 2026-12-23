@@ -1,4 +1,4 @@
-/* Services page: play the four steps, and switch between the two examples on a phone.
+/* Services page: play the four steps.
    About page: play the conversation. Everything moves only while it is on screen, and never for people who ask for less motion. */
 {
   const box = document.querySelector(".steps"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -52,12 +52,6 @@
       let w = innerWidth; addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; stop(); step(0, run); } });
     }
   }
-
-  const buttons = [...document.querySelectorAll(".switch button")], cases = document.querySelectorAll(".case");
-  buttons.forEach((b, i) => b.addEventListener("click", () => buttons.forEach((c, k) => {
-    c.setAttribute("aria-pressed", k === i);
-    cases[k].classList.toggle("off", k !== i);
-  })));
 }
 
 {
