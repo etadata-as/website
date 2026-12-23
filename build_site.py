@@ -43,23 +43,23 @@ T = {
         pillars=[("Innsikt", "Hva dataene sier."), ("Effektivitet", "Hvor du kan spare."),
                  ("Klarhet", "Tallene på én side."), ("Vekst", "Hvor du kan vokse.")],
         s_h1="Tjenester", s_lead="Fire steg fra rådata til en klar beslutning.",
-        who_label="For", who=["Små og mellomstore bedrifter", "Energi, miljø og sirkulærøkonomi"],
         track=["Rådata", "Innsikt", "Effektivitet", "Klarhet", "Vekst", "Beslutning"],
-        deliver_label="Levert som", deliver=["Rapporter", "Dashbord", "Innsiktsmøter"],
+        deliver=["Rapporter", "Dashbord", "Innsiktsmøter"],
         a_h1="Om oss",
         mission_label="Misjon", vision_label="Visjon", values_label="Verdier",
         role="Daglig leder og grunnlegger",
         bio="Energiekspert med lang erfaring fra markeder og dataanalyse." + wide(" Engasjert i energi, miljø, effektivitet, gjenbruk og optimalisering."),
-        steps=["Vi finner mønstrene.", "Vi finner besparelser.", "Alt på én side.",
+        steps=["Vi finner mønstrene.", "Vi ser hva som kan bli bedre.", "Alt på én side.",
                "Vi viser muligheter.", "Du bestemmer, med fakta."],
         how_label="Slik jobber vi",
-        ex_label="Eksempler",
-        examples=[("Eksempel · liten bedrift", "Elektrofirma, 20 ansatte", "Data: timelister, fakturaer, kjørebøker.",
-                   ["Hvilke oppdrag som tjener penger, og hvilke som taper.", "Færre tomme kilometer og mindre overtid.",
-                    "Én dashbordside, lest hver mandag.", "Hvilke tjenester som bør vokse."]),
-                  ("Eksempel · offentlig sektor", "Kommune og klima", "Data: energiattester, bygningsregister, forbruk, grunnvannsbrønner.",
-                   ["Hvilke bygg som bruker mest energi per m², og hvorfor.", "Byggene rangert etter CO<sub>2</sub>-kutt per krone.",
-                    "Ett kart og én side til det politiske møtet.", "Årlig oppfølging: virker tiltakene?"])],
+        prod_label="Tre måter å jobbe med oss på", ex_label="Eksempel",
+        products=[("Rask analyse", "Ett spørsmål, ett datasett, ett klart svar. Fast pris.",
+                   "Bakeri", "Hva bør vi bake mer av, og når?"),
+                  ("Full analyse", "Mer data, samlet og forklart. For bedrifter med flere systemer og større beslutninger. Fast pris.",
+                   "Elektrofirma, 20 ansatte", "Hvilke oppdrag tjener vi på, og hvilke taper vi på?"),
+                  ("Skreddersydd prosjekt", "Når spørsmålet krever sin egen metode. Vi bygger analysen rundt det. For energi, effektivitet og miljø.",
+                   "Energitiltak", "Virker tiltakene så godt som planlagt?")],
+        format_line="Du får svaret som rapport, presentasjon eller møte. Du velger.",
         a_lead="Ingeniørpresisjon. Enkle svar.",
         skills=["Energi", "Dataanalyse", "AI-agenter"],
         chat=["Vi har masse data, men ingen oversikt.", "Send det du har. Rot er helt greit.", "Hva vil du bestemme?",
@@ -86,23 +86,23 @@ T = {
         pillars=[("Insight", "What your data says."), ("Efficiency", "Where you can save."),
                  ("Clarity", "Your numbers on one page."), ("Growth", "Where you can grow.")],
         s_h1="Services", s_lead="Four steps from raw data to a clear decision.",
-        who_label="For", who=["Small and medium-sized businesses", "Energy, environment and circular economy"],
         track=["Raw data", "Insight", "Efficiency", "Clarity", "Growth", "Decision"],
-        deliver_label="Delivered as", deliver=["Reports", "Dashboards", "Insight sessions"],
+        deliver=["Reports", "Dashboards", "Insight sessions"],
         a_h1="About us",
         mission_label="Mission", vision_label="Vision", values_label="Values",
         role="CEO and Founder",
         bio="Energy expert with extensive experience in markets and data analysis." + wide(" Engaged in energy, environment, efficiency, reuse and optimisation."),
-        steps=["We find the patterns.", "We find the savings.", "All on one page.",
+        steps=["We find the patterns.", "We see what can be improved.", "All on one page.",
                "We show where to grow.", "You decide, on facts."],
         how_label="How we work",
-        ex_label="Examples",
-        examples=[("Example · small business", "Electrical firm, 20 employees", "Data: timesheets, invoices, driving logs.",
-                   ["Which jobs make money, and which lose it.", "Fewer empty kilometres and less overtime.",
-                    "One dashboard page, read every Monday.", "Which services should grow."]),
-                  ("Example · public sector", "Municipality and climate", "Data: energy certificates, building register, consumption, groundwater wells.",
-                   ["Which buildings use the most energy per m², and why.", "Buildings ranked by CO<sub>2</sub> cut per krone.",
-                    "One map and one page for the political meeting.", "Yearly follow-up: are the measures working?"])],
+        prod_label="Three ways to work with us", ex_label="Example",
+        products=[("Quick analysis", "One question, one set of data, one clear answer. Fixed price.",
+                   "Bakery", "What should we bake more of, and when?"),
+                  ("Full analysis", "More data, combined and explained. For businesses with several systems and bigger decisions. Fixed price.",
+                   "Electrical firm, 20 employees", "Which jobs make money, and which lose it?"),
+                  ("Custom project", "When your question needs its own method. We build the analysis around it. For energy, efficiency and environment.",
+                   "Energy measures", "Do our measures work as well as planned?")],
+        format_line="You get the answer as a report, a presentation or a meeting. You choose.",
         a_lead="Engineering precision. Simple answers.",
         skills=["Energy", "Data analysis", "AI agents"],
         chat=["We have lots of data, but no overview.", "Send what you have. Messy is fine.", "What do you want to decide?",
@@ -298,29 +298,31 @@ def home(t, f):
     </div>"""
 
 
+def product_pictures():
+    """One small picture per product, in the language of the steps: blue is data, orange is the answer."""
+    sheet = lambda x, y: f'<rect class="sheet" x="{x}" y="{y}" width="26" height="32" rx="4"/><path class="rows" d="M{x + 6} {y + 10}h14M{x + 6} {y + 16}h14M{x + 6} {y + 22}h9"/>'
+    pics = [
+        sheet(14, 32) + '<path class="line" d="M40 48H68"/><circle class="answer" cx="77" cy="48" r="9"/>',
+        sheet(6, 0) + sheet(6, 32) + sheet(6, 64) + '<path class="line" d="M32 16L68 48M32 48H68M32 80L68 48"/><circle class="answer" cx="77" cy="48" r="9"/>',
+        # on paper (outline) against measured (filled)
+        '<path class="paper" d="M14 82V22H38V82"/><path class="paper" d="M54 82V34H78V82"/><rect class="real" x="19" y="40" width="14" height="42"/>'
+        '<rect class="real" x="59" y="34" width="14" height="48"/><path class="line" d="M6 82H86"/><rect class="answer" x="19" y="27" width="14" height="13"/>',
+    ]
+    return [f'<svg viewBox="0 0 92 96" aria-hidden="true">{p}</svg>' for p in pics]
+
+
 def services(t, f):
-    who = "".join(f"<li>{x}</li>" for x in t["who"])
-    deliver = "".join(f"<li>{x}</li>" for x in t["deliver"])
-    names = [n for n, _ in t["pillars"]]
-    tabs = cards = ""
-    for k, (lab, title, data, rows) in enumerate(t["examples"]):
-        lab, kind = lab.split(" · ")
-        kind = kind.capitalize()
-        lines = "".join(f"<div><dt>{n}</dt><dd>{r}</dd></div>" for n, r in zip(names, rows))
-        tabs += f'<button type="button" aria-pressed="{"false" if k else "true"}" data-show="{k}">{kind}</button>'
-        cards += f"""
-        <article class="case{" off" if k else ""}"><p class="label kind">{kind}</p><h3>{title}</h3><p class="data">{data}</p><dl>{lines}</dl></article>"""
+    cards = "".join(f"""
+        <li><div class="pic">{pic}</div><div><h3>{name}</h3><p>{text}</p></div>
+          <div class="eg"><p class="kind">{t["ex_label"]} · {who}</p><p class="ask">{ask}</p></div></li>"""
+                    for pic, (name, text, who, ask) in zip(product_pictures(), t["products"]))
     return f"""{process(t)}
     <section>
-      <h2 class="label">{t["ex_label"]}</h2>
-      <div class="switch">{tabs}</div>
-      <div class="cases">{cards}
-      </div>
+      <h2 class="label">{t["prod_label"]}</h2>
+      <ul class="products">{cards}
+      </ul>
+      <p class="format">{t["format_line"]}</p>
     </section>
-    <div class="pair">
-      <section><h2 class="label">{t["who_label"]}</h2><ul class="tags">{who}</ul></section>
-      <section><h2 class="label">{t["deliver_label"]}</h2><ul class="tags">{deliver}</ul></section>
-    </div>
     <section class="next">
       <h2>{t["c_lead"]}</h2>
       <a class="btn" href="{f["contact"]}">{t["contact_us"]} <span aria-hidden="true">→</span></a>
