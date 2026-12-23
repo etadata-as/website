@@ -39,7 +39,8 @@ T = {
         vision="Innen 2032 å være et av Norges ledende uavhengige konsulentselskaper innen data.",
         promise="Ingen datadump. <br>Bare klare svar" + wide(", underbygget av solid analyse") + ".",
         raw="Rådata", answer="Klart svar",
-        diagram_alt="Mange spredte datapunkter som samles til ett klart svar",
+        ask="Hvor kan vi spare?", reply="Her.",
+        diagram_alt="Spørsmålet Hvor kan vi spare? Spredte datapunkter blir til en tydelig kurve, og svaret er merket på kurven: Her.",
         pillars=[("Innsikt", "Hva dataene sier."), ("Effektivitet", "Hvor du kan spare."),
                  ("Klarhet", "Tallene på én side."), ("Vekst", "Hvor du kan vokse.")],
         s_h1="Tjenester", s_lead="Fire steg fra rådata til en klar beslutning.",
@@ -82,7 +83,8 @@ T = {
         vision="By 2032, to be one of Norway's leading independent data consultancies.",
         promise="No data dumps. <br>Just clear answers" + wide(", backed by robust analysis") + ".",
         raw="Raw data", answer="Clear answer",
-        diagram_alt="Many scattered data points converging into one clear answer",
+        ask="Where can we save?", reply="Here.",
+        diagram_alt="The question Where can we save? Scattered data points become a clear curve, and the answer is marked on the curve: Here.",
         pillars=[("Insight", "What your data says."), ("Efficiency", "Where you can save."),
                  ("Clarity", "Your numbers on one page."), ("Growth", "Where you can grow.")],
         s_h1="Services", s_lead="Four steps from raw data to a clear decision.",
@@ -131,30 +133,10 @@ def stamp(name):
 
 
 def diagram(t):
-    """Hero illustration, not data: scattered raw data runs along straight lines into the ηd node (us); an orderly
-    stream leaves it for the clear answer. The intro animation lands on #node, so keep that id."""
-    X, Y, R, END = 292, 112, 42, 452
-    pts = [(14, 34, 5), (66, 12, 3.5), (128, 26, 4.5), (190, 14, 3), (36, 72, 3.5), (100, 62, 5), (164, 58, 3.5),
-           (8, 112, 4), (74, 106, 3.5), (142, 98, 4.5), (40, 146, 5), (112, 142, 3.5), (172, 150, 4), (14, 188, 3.5),
-           (78, 184, 5), (140, 190, 4), (200, 196, 3)]
-    lines = "".join(f'<path d="M{x} {y}L{X} {Y}"/>' for x, y, _ in pts)
-    dots = "".join(f'<circle cx="{x}" cy="{y}" r="{r}"/>' for x, y, r in pts)
-    moving = "".join(f'<circle class="go" style="--x:{X - x}px;--y:{Y - y}px;--d:-{i * .37 % 3.4:.2f}s" cx="{x}" cy="{y}" r="2.8"/>'
-                     for i, (x, y, _) in enumerate(pts))
-    moving += "".join(f'<circle class="go out" style="--x:{END - X}px;--y:0px;--d:-{i * .6:.1f}s" cx="{X}" cy="{Y}" r="3.8"/>' for i in range(4))
-    mark = MARK.replace('<svg viewBox="16 -6 186 168" aria-hidden="true">',
-                        f'<svg x="{X - 24}" y="{Y - 20.5}" width="48" height="41" viewBox="19 4 178 152" stroke="#fff">')
+    """The front page animation, drawn by hero.js: a question, raw data, and the answer. An illustration, not data.
+    The intro lands on #node, where the logo starts; its place in site.css matches START in hero.js."""
     return f"""      <figure class="hero-diagram">
-        <svg viewBox="0 0 480 224" role="img" aria-label="{t["diagram_alt"]}">
-          <g stroke="#C9D9F6" stroke-width="1.4">{lines}</g>
-          <path d="M{X} {Y}H{END}" stroke="#8FB0EA" stroke-width="2"/>
-          <g fill="#A9C2F0">{dots}</g>
-          <g fill="#0047CC">{moving}</g>
-          <circle cx="{X}" cy="{Y}" r="{R + 9}" fill="#fff" stroke="#D6E2F8" stroke-width="2.5"/>
-          <circle id="node" cx="{X}" cy="{Y}" r="{R}" fill="#0047CC"/>
-          {mark}
-          <circle cx="{END}" cy="{Y}" r="19" fill="#F28A1E"/>
-        </svg>
+        <div class="stage"><canvas id="hero" role="img" aria-label="{t["diagram_alt"]}" data-ask="{t["ask"]}" data-reply="{t["reply"]}"></canvas><div id="node"></div></div>
         <figcaption><span>{t["raw"]}</span><b>{t["answer"]}</b></figcaption>
       </figure>"""
 
@@ -222,6 +204,7 @@ def page(lang, key, h1, lead, main):
 <script>/* first visit: hide the page until intro.js has drawn its first frame (and never for more than 3 s) */
 (function(d){{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;try{{if(location.hash!=="#intro"&&localStorage.getItem("etadata-intro"))return}}catch(e){{return}}
 d.classList.add("intro");setTimeout(function(){{if(!window.etadataIntro)d.classList.remove("intro")}},3000)}})(document.documentElement)</script>
+<script src="{up}hero.js?v={stamp("hero.js")}" defer></script>
 <script src="{up}intro.js?v={stamp("intro.js")}" defer></script>""" if key == "home" else ""
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
