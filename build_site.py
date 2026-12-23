@@ -65,6 +65,7 @@ T = {
               "Hvor vi kan spare.", "Her. Alt på én side, med kilder."],
         more_services="Se tjenestene", more_about="Mer om oss",
         who_line="For små og mellomstore bedrifter, og for energi, miljø og sirkulærøkonomi.",
+        write="Send e-post", call="Ring oss", contact_us="Kontakt oss",
         c_h1="Kontakt", c_lead="Fortell oss hva du vil bestemme.",
         tab={"services": "Tjenester", "about": "Om oss", "contact": "Kontakt"},
         desc={"home": "Etadata gjør rådata om til klare beslutninger.",
@@ -73,7 +74,7 @@ T = {
               "contact": "info@etadata.no, +47 968 75 193."},
     ),
     "en": dict(
-        nav={"home": "Home", "services": "Services", "about": "About", "contact": "Contact"},
+        nav={"home": "Home", "services": "Services", "about": "About us", "contact": "Contact"},
         values=["Open", "Sincere", "Robust", "Simple", "Efficient"],
         one_liner="Etadata turns raw data into clear decisions.",
         mission="We help companies see what their data is telling them and use it to work smarter.",
@@ -87,7 +88,7 @@ T = {
         who_label="For", who=["Small and medium-sized businesses", "Energy, environment and circular economy"],
         track=["Raw data", "Insight", "Efficiency", "Clarity", "Growth", "Decision"],
         deliver_label="Delivered as", deliver=["Reports", "Dashboards", "Insight sessions"],
-        a_h1="About",
+        a_h1="About us",
         mission_label="Mission", vision_label="Vision", values_label="Values",
         role="CEO and Founder",
         bio="Energy expert with extensive experience in markets and data analysis." + wide(" Engaged in energy, environment, efficiency, reuse and optimisation."),
@@ -107,8 +108,9 @@ T = {
               "Where we can save.", "Here. All on one page, with sources."],
         more_services="See our services", more_about="More about us",
         who_line="For small and medium-sized businesses, and for energy, environment and circular economy.",
+        write="Send an email", call="Call us", contact_us="Contact us",
         c_h1="Contact", c_lead="Tell us what you want to decide.",
-        tab={"services": "Services", "about": "About", "contact": "Contact"},
+        tab={"services": "Services", "about": "About us", "contact": "Contact"},
         desc={"home": "Etadata turns raw data into clear decisions.",
               "services": "Insight, efficiency, clarity and growth.",
               "about": "About Etadata: mission, vision and values.",
@@ -312,7 +314,11 @@ def services(t, f):
     <div class="pair">
       <section><h2 class="label">{t["who_label"]}</h2><ul class="tags">{who}</ul></section>
       <section><h2 class="label">{t["deliver_label"]}</h2><ul class="tags">{deliver}</ul></section>
-    </div>"""
+    </div>
+    <section class="next">
+      <h2>{t["c_lead"]}</h2>
+      <a class="btn" href="{f["contact"]}">{t["contact_us"]} <span aria-hidden="true">→</span></a>
+    </section>"""
 
 
 def conversation(t):
@@ -355,7 +361,10 @@ def about(t, f):
 
 
 def contact(t, f):
-    return f"""    <div class="big-links">{EMAIL}{PHONE}</div>"""
+    # the whole card is the button: it opens the e-mail program or the phone
+    card = lambda link, icon, does: link.replace(">", f'><svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg><span><small>{does}</small> ', 1).replace("</a>", '</span><i aria-hidden="true">→</i></a>')
+    phone = '<path d="M6.500 3.500h3l1.500 4-2 1.500a11 11 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z"/>'
+    return f"""    <div class="big-links">{card(EMAIL, ICONS["contact"], t["write"])}{card(PHONE, phone, t["call"])}</div>"""
 
 
 for lang in ("no", "en"):
