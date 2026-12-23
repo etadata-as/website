@@ -5,6 +5,7 @@ Rule: few words. Contact details live in the panel (computer), in the footer (ta
 One set of pages, three layouts, chosen by the browser from the screen width (see site.css):
 phone under 700 px, tablet 700-1023 px, computer from 1024 px.
 wide("...") marks words that a phone leaves out."""
+import hashlib
 import random, sys, pathlib
 
 OUT = pathlib.Path(sys.argv[1])
@@ -124,6 +125,11 @@ PHONE = '<a href="tel:+4796875193">+47 968 75 193</a>'
 EMAIL = '<a href="mailto:info@etadata.no">info@etadata.no</a>'
 
 
+def stamp(name):
+    """Short code that changes when the file does, so browsers never mix a new page with an old saved style file."""
+    return hashlib.md5((OUT / name).read_bytes()).hexdigest()[:8]
+
+
 def diagram(t):
     """Hero illustration, not data: scattered raw data runs along straight lines into the ηd node (us); an orderly
     stream leaves it for the clear answer. The intro animation lands on #node, so keep that id."""
@@ -216,7 +222,7 @@ def page(lang, key, h1, lead, main):
 <script>/* first visit: hide the page until intro.js has drawn its first frame (and never for more than 3 s) */
 (function(d){{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;try{{if(location.hash!=="#intro"&&localStorage.getItem("etadata-intro"))return}}catch(e){{return}}
 d.classList.add("intro");setTimeout(function(){{if(!window.etadataIntro)d.classList.remove("intro")}},3000)}})(document.documentElement)</script>
-<script src="{up}intro.js" defer></script>""" if key == "home" else ""
+<script src="{up}intro.js?v={stamp("intro.js")}" defer></script>""" if key == "home" else ""
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -227,8 +233,8 @@ d.classList.add("intro");setTimeout(function(){{if(!window.etadataIntro)d.classL
 <link rel="alternate" hreflang="{alt}" href="{UP[lang] + DIR[alt] + FILES[alt][key]}">
 <link rel="icon" href="{UP[lang]}favicon.ico">
 <meta name="theme-color" content="#0A57E6">
-<link rel="stylesheet" href="{up}site.css">
-<script src="{up}site.js" defer></script>{first}
+<link rel="stylesheet" href="{up}site.css?v={stamp("site.css")}">
+<script src="{up}site.js?v={stamp("site.js")}" defer></script>{first}
 </head>
 <body class="{key}">
 <div class="page">
