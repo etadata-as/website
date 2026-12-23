@@ -45,14 +45,14 @@ T = {
                  ("Klarhet", "Tallene på én side."), ("Vekst", "Hvor du kan vokse.")],
         s_h1="Tjenester", s_lead="Fire steg fra rådata til en klar beslutning.",
         track=["Rådata", "Innsikt", "Effektivitet", "Klarhet", "Vekst", "Beslutning"],
-        deliver=["Rapporter", "Dashbord", "Innsiktsmøter"],
+        deliver=["Rapport", "Presentasjon", "Møte"],
         a_h1="Om oss",
         mission_label="Misjon", vision_label="Visjon", values_label="Verdier",
         role="Daglig leder og grunnlegger",
         bio="Energiekspert med lang erfaring fra markeder og dataanalyse." + wide(" Engasjert i energi, miljø, effektivitet, gjenbruk og optimalisering."),
         steps=["Vi finner mønstrene.", "Vi ser hva som kan bli bedre.", "Alt på én side.",
                "Vi viser muligheter.", "Du bestemmer, med fakta."],
-        how_label="Slik jobber vi",
+        how_label="Slik jobber vi", who_label="Hvem du jobber med",
         prod_label="Tre måter å jobbe med oss på", ex_label="Eksempel",
         products=[("Rask analyse", "Ett spørsmål, ett datasett, ett klart svar. Fast pris.",
                    "Bakeri", "Hva bør vi bake mer av, og når?"),
@@ -89,14 +89,14 @@ T = {
                  ("Clarity", "Your numbers on one page."), ("Growth", "Where you can grow.")],
         s_h1="Services", s_lead="Four steps from raw data to a clear decision.",
         track=["Raw data", "Insight", "Efficiency", "Clarity", "Growth", "Decision"],
-        deliver=["Reports", "Dashboards", "Insight sessions"],
+        deliver=["Report", "Presentation", "Meeting"],
         a_h1="About us",
         mission_label="Mission", vision_label="Vision", values_label="Values",
         role="CEO and Founder",
         bio="Energy expert with extensive experience in markets and data analysis." + wide(" Engaged in energy, environment, efficiency, reuse and optimisation."),
         steps=["We find the patterns.", "We see what can be improved.", "All on one page.",
                "We show where to grow.", "You decide, on facts."],
-        how_label="How we work",
+        how_label="How we work", who_label="Who you'll work with",
         prod_label="Three ways to work with us", ex_label="Example",
         products=[("Quick analysis", "One question, one set of data, one clear answer. Fixed price.",
                    "Bakery", "What should we bake more of, and when?"),
@@ -338,11 +338,14 @@ def about(t, f):
       <h2 class="label">{t["how_label"]}</h2>
       {conversation(t)}
     </section>
-    <section class="founder">
+    <section>
+      <h2 class="label">{t["who_label"]}</h2>
+      <div class="founder">
       <div class="photo" aria-hidden="true">HN</div>
       <div><h2>Hans Navarro</h2><p class="role">{t["role"]}</p></div>
       <p class="bio">{t["bio"]}</p>
       <ul class="tags">{skills}</ul>
+      </div>
     </section>
     <div class="pair mv">
       <section class="mission"><h2 class="label">{t["mission_label"]}</h2><p>{t["mission"]}</p></section>

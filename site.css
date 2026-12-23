@@ -238,6 +238,7 @@ nav a[aria-current] { color: var(--royal); font-weight: 800; background: var(--i
 
   .main { gap: 52px; padding-block: 44px 56px; }
   .first-screen { gap: 40px; }
+  .home .main { gap: 40px; }
   .hero-diagram { width: 100%; max-width: 600px; margin: 0 auto; }
   .hero-diagram figcaption { font-size: 17px; }
   .pillars { grid-template-columns: repeat(4, 1fr); gap: 12px; }
@@ -321,8 +322,9 @@ nav a[aria-current] { color: var(--royal); font-weight: 800; background: var(--i
   .lang a:hover, .lang [aria-current] { color: var(--royal); }
 
   .main { min-height: 100vh; justify-content: center; width: 100%; max-width: 1080px; margin: 0 auto; padding: 88px var(--side) 56px; }
-  .first-screen { min-height: calc(100vh - 176px); justify-content: center; gap: clamp(24px, 4vh, 44px); }
-  .hero-diagram { max-width: min(660px, 84vh); }
+  .first-screen { gap: clamp(22px, 3.6vh, 40px); }
+  .home .main { gap: clamp(22px, 3.6vh, 40px); padding-top: 72px; }
+  .hero-diagram { max-width: min(660px, 76vh); }
   .promise { font-size: clamp(26px, 2.3vw, 34px); }
   .promise br { display: none; }
   .big-links { grid-template-columns: 1fr; gap: 20px; }
