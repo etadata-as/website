@@ -73,11 +73,11 @@ function draw(t) {
   if (solid > 0) { g.save(); g.globalAlpha = solid; g.translate(x - MW * s / 2, y - MH * s / 2); g.scale(s, s); g.translate(-MX, -MY); g.lineCap = "butt"; g.lineJoin = "round"; g.lineWidth = 18; g.strokeStyle = "#fff"; g.stroke(MARK); g.restore(); }
 }
 
-function end() { const c = cv; run++; root.classList.remove("intro"); if (!c) return; cv = null; c.classList.add("off"); setTimeout(() => c.remove(), 300); }
+function end() { const c = cv; run++; root.classList.remove("intro"); if (!c) return; cv = null; dispatchEvent(new Event("intro-end")); c.classList.add("off"); setTimeout(() => c.remove(), 300); }
 function open() { if (cv) cv.remove(); scrollTo(0, 0); cv = document.createElement("canvas"); cv.id = "intro"; cv.setAttribute("aria-hidden", "true"); cv.onclick = end; g = cv.getContext("2d"); document.body.append(cv); build(); }
 function play() {
   try { localStorage.setItem("etadata-intro", "1"); } catch {}
-  open(); draw(0); root.classList.remove("intro");
+  open(); draw(0); dispatchEvent(new Event("intro-start")); root.classList.remove("intro");
   const me = ++run; let t0 = 0;
   const tick = now => { if (me !== run) return; t0 ||= now; const t = Math.max(0, (now - t0) / 1000 - .2); draw(Math.min(t, LENGTH)); t < LENGTH + .05 ? requestAnimationFrame(tick) : end(); };
   requestAnimationFrame(tick);

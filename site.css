@@ -65,13 +65,11 @@ nav a[aria-current] { color: var(--royal); font-weight: 800; background: var(--i
 
 /* Home */
 .first-screen { display: flex; flex-direction: column; gap: 26px; }
-.hero-diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
-.hero-diagram svg svg { overflow: visible; }
-.hero-diagram figcaption { display: flex; justify-content: space-between; margin-top: 2px; font-size: 15px; font-weight: 600; color: var(--grey); }
+.stage { position: relative; }
+#hero { display: block; width: 100%; aspect-ratio: 480 / 224; }
+#node { position: absolute; left: 8.3333%; top: 50%; width: 14.1667%; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.hero-diagram figcaption { display: flex; justify-content: space-between; margin-top: 10px; font-size: 15px; font-weight: 600; color: var(--grey); }
 .hero-diagram b { font-weight: 700; color: var(--ink); }
-.go { animation: go 3.4s cubic-bezier(.5, 0, .8, .6) var(--d) infinite; }
-.go.out { animation: go 2.4s linear var(--d) infinite; }
-@keyframes go { 0% { opacity: 0; } 18% { opacity: 1; } 100% { transform: translate(var(--x), var(--y)); opacity: 1; } }
 .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .pillars a { background: var(--ice); border-radius: 16px; padding: 16px 14px 18px; transition: background .2s; }
 .pillars a:hover { background: #D8E5FB; }
@@ -379,6 +377,5 @@ nav a[aria-current] { color: var(--royal); font-weight: 800; background: var(--i
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .go { display: none; }
 }
 @media print { nav, .lang { display: none; } }
