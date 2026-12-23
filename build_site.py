@@ -317,7 +317,7 @@ def services(t, f):
           <div class="eg"><p class="kind">{t["ex_label"]} · {who}</p><p class="ask">{ask}</p></div></li>"""
                     for pic, (name, text, who, ask) in zip(product_pictures(), t["products"]))
     return f"""{process(t)}
-    <section>
+    <section class="offer">
       <h2 class="label">{t["prod_label"]}</h2>
       <ul class="products">{cards}
       </ul>
