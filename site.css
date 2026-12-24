@@ -31,10 +31,7 @@ sub { font-size: .68em; line-height: 0; vertical-align: -.18em; }
 /* ---------- Blue panel ---------- */
 .panel { background: var(--blue); color: var(--white); padding: 14px var(--side) 34px; }
 .logo { flex: none; display: inline-flex; align-items: center; min-height: 48px; white-space: nowrap; line-height: 1; }
-.logo svg { height: 34px; width: auto; }
-.logo svg * { stroke: currentColor; }
-.logo .bar { width: 1.5px; height: 27px; margin: 0 13px; background: rgba(255,255,255,.45); }
-.logo .word { font-weight: 700; font-size: 28px; letter-spacing: -.5px; transform: translateY(-1px); }
+.logo svg { height: 32.4px; width: auto; }
 .intro-text { margin-top: 44px; }
 h1 { font-weight: 700; font-size: clamp(40px, 12.4vw, 54px); line-height: 1.05; letter-spacing: -.035em; }
 .lead { margin-top: 14px; font-size: 20px; line-height: 1.4; font-weight: 600; max-width: 17em; text-wrap: balance; }
@@ -220,9 +217,7 @@ nav a[aria-current] { color: var(--royal); font-weight: 800; background: var(--i
   .phone-only { display: none; }
 
   .panel { padding: 24px var(--side) 48px; }
-  .logo svg { height: 38px; }
-  .logo .word { font-size: 31px; }
-  .logo .bar { height: 30px; margin: 0 15px; }
+  .logo svg { height: 36.2px; }
   .panel .head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-right: 100px; }
   .lang { top: 24px; right: calc(var(--side) - 12px); }
 
@@ -291,9 +286,7 @@ nav a[aria-current] { color: var(--royal); font-weight: 800; background: var(--i
 
 @media (min-width: 700px) and (max-width: 779px) {
   :root { --side: 32px; }
-  .logo svg { height: 32px; }
-  .logo .word { font-size: 26px; }
-  .logo .bar { height: 26px; margin: 0 11px; }
+  .logo svg { height: 30.5px; }
 }
 
 /* ================= Computer ================= */
