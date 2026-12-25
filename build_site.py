@@ -84,7 +84,7 @@ T = {
         nav={"home": "Home", "services": "Services", "about": "About us", "contact": "Contact"},
         values=["Open", "Sincere", "Robust", "Simple", "Efficient"],
         one_liner="Etadata turns raw data into clear decisions.",
-        mission="We help companies see what their data is telling them and use it to work smarter.",
+        mission="We show companies what their own data is telling them, and how to use it to work smarter.",
         vision="By 2032, to be one of Norway's leading independent data consultancies.",
         promise="No data dumps. <br>Just clear answers" + wide(", backed by robust analysis") + ".",
         raw="Raw data", answer="Clear answer",
