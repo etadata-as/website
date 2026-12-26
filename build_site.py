@@ -59,9 +59,10 @@ T = {
                "Vi viser muligheter.", "Du bestemmer, med fakta."],
         how_label="Slik jobber vi", who_label="Hvem du jobber med",
         prod_label="Tre måter å jobbe med oss på", ex_label="Eksempel",
+        counts=["1 datasett, 4 dimensjoner", "Flerdimensjonal", "Store datamengder"],
         products=[("Rask analyse", "Ett spørsmål, ett datasett, ett klart svar. Fast pris.",
                    "Bakeri", "Hva bør vi bake mer av, og når?"),
-                  ("Full analyse", "Opptil tre datasett, kombinert og forklart. For bedrifter med flere systemer og større beslutninger. Fra en minstepris.",
+                  ("Full analyse", "Flere datasett, kombinert og forklart. Fra en minstepris, avhengig av datasett og dimensjoner.",
                    "Elektrofirma, 20 ansatte", "Hvilke oppdrag tjener vi på, og hvilke taper vi på?"),
                   ("Skreddersydd prosjekt", "Når spørsmålet krever sin egen metode. Vi bygger analysen rundt det. For energi, effektivitet og miljø.",
                    "Energitiltak", "Virker tiltakene så godt som planlagt?")],
@@ -103,9 +104,10 @@ T = {
                "We show where to grow.", "You decide, on facts."],
         how_label="How we work", who_label="Who you'll work with",
         prod_label="Three ways to work with us", ex_label="Example",
+        counts=["1 dataset, 4 dimensions", "Multi-dimensional", "Large sets of data"],
         products=[("Quick analysis", "One question, one set of data, one clear answer. Fixed price.",
                    "Bakery", "What should we bake more of, and when?"),
-                  ("Full analysis", "Up to three sets of data, combined and explained. For businesses with several systems and bigger decisions. From a minimum price.",
+                  ("Full analysis", "Several sets of data, combined and explained. From a minimum price, depending on data sets and dimensions.",
                    "Electrical firm, 20 employees", "Which jobs make money, and which lose it?"),
                   ("Custom project", "When your question needs its own method. We build the analysis around it. For energy, efficiency and environment.",
                    "Energy measures", "Do our measures work as well as planned?")],
@@ -166,7 +168,7 @@ def process(t):
         return f'<svg class="{cls} drift" viewBox="0 0 {w} {h}" aria-hidden="true">{dots}</svg>'
 
     chaos = [(24, 30), (66, 60), (20, 56), (44, 70), (12, 14), (54, 14), (74, 30), (80, 58), (34, 78), (58, 80), (38, 44), (72, 76)]
-    pattern = [(16, 68), (34, 52), (50, 58), (70, 24), (20, 20), (42, 24), (58, 38), (74, 50), (30, 74), (62, 74), (14, 42), (78, 72)]
+    pattern = [(16, 68), (34, 52), (50, 58), (70, 24), (20, 20), (42, 24), (52, 36), (74, 50), (30, 74), (62, 74), (14, 42), (78, 72)]
     grid = [(20 + 16 * c, 28 + 16 * y) for y in range(3) for c in range(4)]
     bars = [(20 + 16 * c, 68 - 14 * k) for c, n in enumerate((1, 2, 4, 5)) for k in range(n)]
     states = [[(x, y, True) for x, y in chaos], [(x, y, i < 4) for i, (x, y) in enumerate(pattern)],
@@ -287,23 +289,31 @@ def home(t, f):
 
 
 def product_pictures():
-    """One small picture per product, in the language of the steps: blue is data, orange is the answer."""
-    sheet = lambda x, y: f'<rect class="sheet" x="{x}" y="{y}" width="26" height="32" rx="4"/><path class="rows" d="M{x + 6} {y + 10}h14M{x + 6} {y + 16}h14M{x + 6} {y + 22}h9"/>'
+    """One small picture per product, as in the sales presentation: blue is data, orange is the answer.
+    Quick: one set of data seen in four dimensions. Full: several sets, every dimension linked. Custom: a database."""
+    sheet = lambda x, y, w=16, h=20: (f'<rect class="sheet" x="{x}" y="{y}" width="{w}" height="{h}" rx="3"/>'
+                                      f'<path class="rows" d="M{x + 4} {y + 6}h{w - 8}M{x + 4} {y + 10}h{w - 8}M{x + 4} {y + 14}h{w - 10}"/>')
+    wire = lambda pairs, cls: f'<path class="{cls}" d="' + "".join(f"M{a} {b}L{c} {d}" for (a, b), (c, d) in pairs) + '"/>'
+    dots = lambda pts, r=4: "".join(f'<circle class="node" cx="{x}" cy="{y}" r="{r}"/>' for x, y in pts)
+    answer = '<circle class="answer" cx="80" cy="48" r="9"/>'
+    q = [(44, 16), (44, 37), (44, 59), (44, 80)]
+    l1, l2, src = [(38, 14), (38, 37), (38, 59), (38, 82)], [(58, 22), (58, 48), (58, 74)], [(20, 16), (20, 48), (20, 80)]
     pics = [
-        sheet(14, 32) + '<path class="line" d="M40 48H68"/><circle class="answer" cx="77" cy="48" r="9"/>',
-        sheet(6, 0) + sheet(6, 32) + sheet(6, 64) + '<path class="line" d="M32 16L68 48M32 48H68M32 80L68 48"/><circle class="answer" cx="77" cy="48" r="9"/>',
-        # on paper (outline) against measured (filled)
-        '<path class="paper" d="M14 82V22H38V82"/><path class="paper" d="M54 82V34H78V82"/><rect class="real" x="19" y="40" width="14" height="42"/>'
-        '<rect class="real" x="59" y="34" width="14" height="48"/><path class="line" d="M6 82H86"/><rect class="answer" x="19" y="27" width="14" height="13"/>',
+        wire([((22, 48), p) for p in q], "wire") + wire([(p, (80, 48)) for p in q], "soft") + sheet(6, 38) + dots(q) + answer,
+        wire([(a, b) for a in src for b in l1] + [(a, b) for a in l1 for b in l2], "wire") + wire([(p, (80, 48)) for p in l2], "soft")
+        + sheet(4, 6) + sheet(4, 38) + sheet(4, 70) + dots(l1, 3.6) + dots(l2, 3.6) + answer,
+        '<path class="db" d="M8 22v52c0 5 8 9 18 9s18-4 18-9V22"/><ellipse class="db top" cx="26" cy="22" rx="18" ry="8"/>'
+        '<path class="db" d="M8 40c0 5 8 9 18 9s18-4 18-9M8 58c0 5 8 9 18 9s18-4 18-9"/>'
+        + wire([((44, 48), (80, 48))], "soft") + dots([(54, 48), (63, 48)], 2.6) + answer,
     ]
     return [f'<svg viewBox="0 0 92 96" aria-hidden="true">{p}</svg>' for p in pics]
 
 
 def services(t, f):
     cards = "".join(f"""
-        <li><div class="pic">{pic}</div><div><h3>{name}</h3><p>{text}</p></div>
+        <li><div class="pic">{pic}</div><div><h3>{name}</h3><p class="count">{count}</p><p>{text}</p></div>
           <div class="eg"><p class="kind">{t["ex_label"]} · {who}</p><p class="ask">{ask}</p></div></li>"""
-                    for pic, (name, text, who, ask) in zip(product_pictures(), t["products"]))
+                    for pic, count, (name, text, who, ask) in zip(product_pictures(), t["counts"], t["products"]))
     return f"""{process(t)}
     <section class="offer">
       <h2 class="label">{t["prod_label"]}</h2>
