@@ -379,3 +379,8 @@ nav a[aria-current] { color: var(--royal); font-weight: 800; background: var(--i
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media print { nav, .lang { display: none; } }
+
+/* the note after copying an email address or phone number */
+.toast { position: fixed; z-index: 50; left: 50%; bottom: 32px; transform: translate(-50%, 12px); margin: 0; padding: 12px 20px; border-radius: 14px; background: var(--ink); color: var(--white); font-weight: 700; font-size: 16px; box-shadow: 0 8px 28px rgba(11, 27, 63, .18); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }

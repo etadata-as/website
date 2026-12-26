@@ -125,3 +125,26 @@
     }
   }
 }
+
+/* On a computer, the email and phone links copy the address or number and say so.
+   Phones keep the normal behaviour: they open the mail app or the dialler. */
+{
+  const computer = matchMedia("(hover: hover) and (pointer: fine)"), no = document.documentElement.lang === "no";
+  const say = { mailto: no ? "E-postadressen er kopiert" : "Email address copied", tel: no ? "Telefonnummeret er kopiert" : "Phone number copied" };
+  let note, hide = 0;
+  const toast = text => {
+    if (!note) { note = document.createElement("p"); note.className = "toast"; note.setAttribute("role", "status"); document.body.append(note); }
+    note.textContent = text; note.classList.add("on"); clearTimeout(hide); hide = setTimeout(() => note.classList.remove("on"), 2200);
+  };
+  // the classic way first (works inside a click everywhere), then the newer clipboard API
+  const old = text => { const t = document.createElement("textarea"); t.value = text; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;opacity:0"; document.body.append(t); t.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} t.remove(); return ok; };
+  const copy = text => old(text) ? Promise.resolve() : navigator.clipboard ? Promise.race([navigator.clipboard.writeText(text), new Promise((_, no) => setTimeout(no, 800))]) : Promise.reject();
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="mailto:"], a[href^="tel:"]');
+    if (!a || !computer.matches) return;
+    e.preventDefault();
+    const [kind, value] = a.getAttribute("href").split(":");
+    const text = decodeURIComponent(value);
+    copy(text).then(() => toast(say[kind]), () => toast(text));   // if copying is blocked, at least show it
+  });
+}
